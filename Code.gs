@@ -1,116 +1,76 @@
 /**
- * NORA EMPANADAS — Google Apps Script para registrar pedidos en Google Sheets
+ * NORA EMPANADAS — Google Apps Script para pedidos y configuración editable
  *
- * CÓMO INSTALARLO:
- * 1. Creá una planilla nueva en Google Sheets (en tu Google Drive).
- * 2. Abrí Extensiones → Apps Script.
- * 3. Borrá el contenido de Code.gs y pegá este código completo. Guardá.
- * 4. Seleccioná la función "inicializarPlanilla" arriba y tocá "Ejecutar"
- *    una sola vez (aceptá los permisos que pide Google).
- *    Esto crea las hojas "Pedidos" y "Resumen" con encabezados, menús
- *    desplegables, formato de moneda y fórmulas automáticas.
- * 5. (Opcional, para el Panel de dueño) Ejecutá una vez la función
- *    "configurarClaveDueno" reemplazando el texto de ejemplo por tu propia clave
- *    secreta. Esa clave se guarda cifrada (hash con sal) dentro del servidor de
- *    Google Apps Script y nunca queda escrita en index.html.
- * 6. Tocá "Implementar" → "Nueva implementación" → tipo "Aplicación web".
- *    - Ejecutar como: "Yo" (tu cuenta).
- *    - Quién tiene acceso: "Cualquier persona".
- * 7. Copiá la URL de la aplicación web (termina en /exec) y pegala en
- *    CONFIG.APPS_SCRIPT_URL dentro del archivo index.html.
+ * SI YA TENÍAS LA VERSIÓN ANTERIOR:
+ * 1. Reemplazá todo el contenido de Code.gs por este código y tocá Guardar.
+ * 2. Elegí "inicializarPlanilla" y tocá "Ejecutar" una vez (agrega las columnas
+ *    de Mondongo, Matambre, Osobuco, Forma de pago y la pestaña "Configuracion"
+ *    sin borrar tus pedidos anteriores).
+ * 3. Tocá "Implementar" → "Administrar implementaciones" → lápiz (Editar) →
+ *    Versión: "Nueva versión" → Quién tiene acceso: "Cualquier persona" → "Implementar".
+ *    (Tu URL y tu clave de dueño siguen siendo exactamente las mismas.)
  *
  * PRIVACIDAD:
  * - La planilla queda privada en tu Drive.
+ * - doGet devuelve SOLO la configuración pública (precios, sabores activos, si
+ *   hay envío y alias/titular de transferencia). Nunca lee ni expone pedidos.
  * - Los clientes solo pueden AGREGAR pedidos nuevos (validados en el servidor).
- * - Leer pedidos o cambiar su estado exige la clave privada del dueño verificada
- *   en el servidor.
- * - doGet NO lee ni devuelve pedidos.
+ * - Ver pedidos, cambiar estados o editar configuración exige tu clave de dueño
+ *   verificada en el servidor (hash con sal en ScriptProperties).
  */
 
 const CONFIG = {
   HOJA_PEDIDOS: 'Pedidos',
   HOJA_RESUMEN: 'Resumen',
+  HOJA_CONFIG: 'Configuracion',
   ZONA_HORARIA: 'America/Argentina/Buenos_Aires',
-  PRECIO_UNIDAD: 1000,
-  PRECIO_DOCENA: 12000,
-  HORARIO_INICIO: 9,
-  HORARIO_FIN: 18,
+  PRECIO_UNIDAD_DEFAULT: 1000,
+  PRECIO_DOCENA_DEFAULT: 12000,
+  HORARIO_INICIO: 10,
+  HORARIO_FIN: 17,
   MAX_UNIDADES_POR_SABOR: 300,
   ESTADOS: ['Pendiente', 'Confirmado', 'En camino', 'Entregado', 'Cancelado'],
   PAGADO_OPCIONES: ['No', 'Sí'],
-
-  // Feriados nacionales de Argentina (mantener sincronizada con index.html)
-  FERIADOS_ARGENTINA: {
-    // 2026
-    '2026-01-01': 'Año Nuevo',
-    '2026-02-16': 'Carnaval',
-    '2026-02-17': 'Carnaval',
-    '2026-03-24': 'Día de la Memoria por la Verdad y la Justicia',
-    '2026-04-02': 'Día de los Veteranos y Caídos en Malvinas',
-    '2026-04-03': 'Viernes Santo',
-    '2026-05-01': 'Día del Trabajador',
-    '2026-05-25': 'Revolución de Mayo',
-    '2026-06-15': 'Paso a la Inmortalidad del Gral. Güemes',
-    '2026-06-20': 'Día de la Bandera',
-    '2026-07-09': 'Día de la Independencia',
-    '2026-08-17': 'Paso a la Inmortalidad del Gral. San Martín',
-    '2026-10-12': 'Día del Respeto a la Diversidad Cultural',
-    '2026-11-23': 'Día de la Soberanía Nacional',
-    '2026-12-08': 'Inmaculada Concepción de María',
-    '2026-12-25': 'Navidad',
-
-    // 2027
-    '2027-01-01': 'Año Nuevo',
-    '2027-02-08': 'Carnaval',
-    '2027-02-09': 'Carnaval',
-    '2027-03-24': 'Día de la Memoria por la Verdad y la Justicia',
-    '2027-03-26': 'Viernes Santo',
-    '2027-04-02': 'Día de los Veteranos y Caídos en Malvinas',
-    '2027-05-01': 'Día del Trabajador',
-    '2027-05-25': 'Revolución de Mayo',
-    '2027-06-17': 'Paso a la Inmortalidad del Gral. Güemes',
-    '2027-06-20': 'Día de la Bandera',
-    '2027-07-09': 'Día de la Independencia',
-    '2027-08-16': 'Paso a la Inmortalidad del Gral. San Martín',
-    '2027-10-11': 'Día del Respeto a la Diversidad Cultural',
-    '2027-11-22': 'Día de la Soberanía Nacional',
-    '2027-12-08': 'Inmaculada Concepción de María',
-    '2027-12-25': 'Navidad',
-
-    // 2028 (para detectar la víspera del 31/12/2027)
-    '2028-01-01': 'Año Nuevo',
-  },
+  FORMAS_PAGO: ['Efectivo', 'Transferencia'],
+  SABORES_IDS: ['pollo', 'carne', 'queso', 'mondongo', 'matambre', 'osobuco'],
+  ALIAS_DEFAULT: 'ncruz294.ppay',
+  TITULAR_DEFAULT: 'Nora Isabel Cruz',
 };
 
 /**
- * Ejecutar una sola vez desde el editor de Apps Script.
+ * Ejecutar una vez para crear o actualizar las hojas "Pedidos", "Resumen"
+ * y "Configuracion" sin perder los pedidos existentes.
  */
 function inicializarPlanilla() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   ss.setSpreadsheetTimeZone(CONFIG.ZONA_HORARIA);
 
-  // ----- Hoja "Pedidos" -----
+  // ----- Hoja "Pedidos" (se mantienen A–O y se agregan P–S) -----
   let pedidos = ss.getSheetByName(CONFIG.HOJA_PEDIDOS);
   if (!pedidos) {
     pedidos = ss.insertSheet(CONFIG.HOJA_PEDIDOS);
   }
 
   const encabezados = [
-    'Número de pedido',
-    'Fecha de carga',
-    'Cliente',
-    'Fecha de entrega',
-    'Horario',
-    'Pollo (u)',
-    'Carne (u)',
-    'Queso (u)',
-    'Ají',
-    'Envío',
-    'Dirección',
-    'Total',
-    'Estado',
-    'Pagado',
-    'Observaciones',
+    'Número de pedido', // A (1)
+    'Fecha de carga',   // B (2)
+    'Cliente',          // C (3)
+    'Fecha de entrega', // D (4)
+    'Horario',          // E (5)
+    'Pollo (u)',        // F (6)
+    'Carne (u)',        // G (7)
+    'Queso (u)',        // H (8)
+    'Ají',              // I (9)
+    'Envío',            // J (10)
+    'Dirección',        // K (11)
+    'Total',            // L (12)
+    'Estado',           // M (13)
+    'Pagado',           // N (14)
+    'Observaciones',    // O (15)
+    'Mondongo (u)',     // P (16)
+    'Matambre (u)',     // Q (17)
+    'Osobuco (u)',      // R (18)
+    'Forma de pago',    // S (19)
   ];
 
   pedidos.getRange(1, 1, 1, encabezados.length).setValues([encabezados]);
@@ -123,7 +83,6 @@ function inicializarPlanilla() {
   pedidos.setFrozenRows(1);
   pedidos.setRowHeight(1, 34);
 
-  // Formatos y validaciones desplegables
   const maxFilas = Math.max(pedidos.getMaxRows(), 500);
   if (pedidos.getMaxRows() < 500) {
     pedidos.insertRowsAfter(pedidos.getMaxRows(), 500 - pedidos.getMaxRows());
@@ -141,16 +100,21 @@ function inicializarPlanilla() {
     .build();
   pedidos.getRange(2, 14, maxFilas - 1, 1).setDataValidation(reglaPagado);
 
+  const reglaPago = SpreadsheetApp.newDataValidation()
+    .requireValueInList(CONFIG.FORMAS_PAGO, true)
+    .setAllowInvalid(false)
+    .build();
+  pedidos.getRange(2, 19, maxFilas - 1, 1).setDataValidation(reglaPago);
+
   pedidos.getRange(2, 2, maxFilas - 1, 1).setNumberFormat('dd/mm/yyyy hh:mm');
   pedidos.getRange(2, 4, maxFilas - 1, 1).setNumberFormat('yyyy-mm-dd');
   pedidos.getRange(2, 6, maxFilas - 1, 3).setNumberFormat('0');
   pedidos.getRange(2, 12, maxFilas - 1, 1).setNumberFormat('$#,##0');
+  pedidos.getRange(2, 16, maxFilas - 1, 3).setNumberFormat('0');
 
-  // Anchos sugeridos
-  const anchos = [145, 135, 180, 125, 175, 85, 85, 85, 90, 70, 220, 110, 120, 85, 240];
+  const anchos = [145, 135, 180, 125, 185, 85, 85, 85, 90, 70, 220, 110, 120, 85, 240, 100, 100, 95, 125];
   anchos.forEach((ancho, i) => pedidos.setColumnWidth(i + 1, ancho));
 
-  // Formato condicional para Estado
   const rangoEstado = pedidos.getRange(2, 13, maxFilas - 1, 1);
   pedidos.setConditionalFormatRules([
     SpreadsheetApp.newConditionalFormatRule()
@@ -185,6 +149,9 @@ function inicializarPlanilla() {
       .build(),
   ]);
 
+  // ----- Hoja "Configuracion" (conserva valores existentes) -----
+  asegurarHojaConfig(ss);
+
   // ----- Hoja "Resumen" -----
   let resumen = ss.getSheetByName(CONFIG.HOJA_RESUMEN);
   if (!resumen) {
@@ -192,16 +159,15 @@ function inicializarPlanilla() {
   }
   resumen.clear();
 
-  resumen.getRange('A1:D1').merge().setValue('NORA EMPANADAS — Resumen de pedidos (sin cancelados)');
+  resumen.getRange('A1:F1').merge().setValue('NORA EMPANADAS — Resumen de pedidos (sin cancelados)');
   resumen
-    .getRange('A1:D1')
+    .getRange('A1:F1')
     .setFontWeight('bold')
     .setFontSize(13)
     .setBackground('#1C1917')
     .setFontColor('#FFFFFF');
   resumen.setRowHeight(1, 36);
 
-  // Indicadores principales
   resumen.getRange('A3:B3').setValues([['Indicador', 'Valor']]).setFontWeight('bold').setBackground('#EFECE6');
   resumen.getRange('A4:A8').setValues([
     ['Pedidos activos (sin cancelados)'],
@@ -219,48 +185,171 @@ function inicializarPlanilla() {
   resumen.getRange('B4:B5').setNumberFormat('0');
   resumen.getRange('B6:B8').setNumberFormat('$#,##0');
 
-  // Empanadas por sabor (sin cancelados)
   resumen.getRange('A10:C10').setValues([['Sabor', 'Unidades', 'Docenas (equiv.)']]).setFontWeight('bold').setBackground('#EFECE6');
-  resumen.getRange('A11:A14').setValues([['Pollo'], ['Carne'], ['Queso'], ['TOTAL']]);
+  resumen.getRange('A11:A17').setValues([
+    ['Pollo'],
+    ['Carne'],
+    ['Queso'],
+    ['Mondongo'],
+    ['Matambre'],
+    ['Osobuco'],
+    ['TOTAL'],
+  ]);
   resumen.getRange('B11').setFormula('=SUMIFS(Pedidos!F2:F,Pedidos!M2:M,"<>Cancelado")');
   resumen.getRange('B12').setFormula('=SUMIFS(Pedidos!G2:G,Pedidos!M2:M,"<>Cancelado")');
   resumen.getRange('B13').setFormula('=SUMIFS(Pedidos!H2:H,Pedidos!M2:M,"<>Cancelado")');
-  resumen.getRange('B14').setFormula('=SUM(B11:B13)');
-  resumen.getRange('C11').setFormula('=ROUND(B11/12,2)');
-  resumen.getRange('C12').setFormula('=ROUND(B12/12,2)');
-  resumen.getRange('C13').setFormula('=ROUND(B13/12,2)');
-  resumen.getRange('C14').setFormula('=ROUND(B14/12,2)');
-  resumen.getRange('A14:C14').setFontWeight('bold').setBackground('#F7F6F3');
-  resumen.getRange('B11:B14').setNumberFormat('0');
-  resumen.getRange('C11:C14').setNumberFormat('0.00');
+  resumen.getRange('B14').setFormula('=SUMIFS(Pedidos!P2:P,Pedidos!M2:M,"<>Cancelado")');
+  resumen.getRange('B15').setFormula('=SUMIFS(Pedidos!Q2:Q,Pedidos!M2:M,"<>Cancelado")');
+  resumen.getRange('B16').setFormula('=SUMIFS(Pedidos!R2:R,Pedidos!M2:M,"<>Cancelado")');
+  resumen.getRange('B17').setFormula('=SUM(B11:B16)');
+  for (let r = 11; r <= 17; r++) {
+    resumen.getRange('C' + r).setFormula('=ROUND(B' + r + '/12,2)');
+  }
+  resumen.getRange('A17:C17').setFontWeight('bold').setBackground('#F7F6F3');
+  resumen.getRange('B11:B17').setNumberFormat('0');
+  resumen.getRange('C11:C17').setNumberFormat('0.00');
 
-  // Ventas por fecha de entrega (sin cancelados)
-  resumen.getRange('A16:F16').merge().setValue('Ventas por fecha de entrega (sin cancelados)').setFontWeight('bold').setBackground('#EFECE6');
-  resumen.getRange('A17').setFormula(
-    '=IFERROR(QUERY(Pedidos!A1:O,"SELECT D, COUNT(A), SUM(F), SUM(G), SUM(H), SUM(L) WHERE A IS NOT NULL AND M <> \'Cancelado\' GROUP BY D ORDER BY D ASC LABEL D \'Fecha de entrega\', COUNT(A) \'Pedidos\', SUM(F) \'Pollo (u)\', SUM(G) \'Carne (u)\', SUM(H) \'Queso (u)\', SUM(L) \'Total $\'",1),"Sin pedidos registrados aún")'
+  resumen.getRange('A19:I19').merge().setValue('Ventas por fecha de entrega (sin cancelados)').setFontWeight('bold').setBackground('#EFECE6');
+  resumen.getRange('A20').setFormula(
+    '=IFERROR(QUERY(Pedidos!A1:S,"SELECT D, COUNT(A), SUM(F), SUM(G), SUM(H), SUM(P), SUM(Q), SUM(R), SUM(L) WHERE A IS NOT NULL AND M <> \'Cancelado\' GROUP BY D ORDER BY D ASC LABEL D \'Fecha\', COUNT(A) \'Pedidos\', SUM(F) \'Pollo\', SUM(G) \'Carne\', SUM(H) \'Queso\', SUM(P) \'Mondongo\', SUM(Q) \'Matambre\', SUM(R) \'Osobuco\', SUM(L) \'Total $\'",1),"Sin pedidos registrados aún")'
   );
-  resumen.getRange('A18:A500').setNumberFormat('yyyy-mm-dd');
-  resumen.getRange('B18:E500').setNumberFormat('0');
-  resumen.getRange('F18:F500').setNumberFormat('$#,##0');
+  resumen.getRange('A21:A500').setNumberFormat('yyyy-mm-dd');
+  resumen.getRange('B21:H500').setNumberFormat('0');
+  resumen.getRange('I21:I500').setNumberFormat('$#,##0');
 
-  [240, 140, 120, 110, 110, 125].forEach((ancho, i) => resumen.setColumnWidth(i + 1, ancho));
+  [240, 120, 100, 90, 90, 95, 95, 95, 120].forEach((ancho, i) => resumen.setColumnWidth(i + 1, ancho));
+}
+
+function asegurarHojaConfig(ss) {
+  let hoja = ss.getSheetByName(CONFIG.HOJA_CONFIG);
+  if (!hoja) {
+    hoja = ss.insertSheet(CONFIG.HOJA_CONFIG);
+  }
+
+  const defaults = [
+    ['precioUnidad', CONFIG.PRECIO_UNIDAD_DEFAULT],
+    ['precioDocena', CONFIG.PRECIO_DOCENA_DEFAULT],
+    ['envioHabilitado', 'Sí'],
+    ['aliasTransferencia', CONFIG.ALIAS_DEFAULT],
+    ['titularTransferencia', CONFIG.TITULAR_DEFAULT],
+    ['sabor_pollo', 'Sí'],
+    ['sabor_carne', 'Sí'],
+    ['sabor_queso', 'Sí'],
+    ['sabor_mondongo', 'Sí'],
+    ['sabor_matambre', 'Sí'],
+    ['sabor_osobuco', 'Sí'],
+  ];
+
+  hoja.getRange(1, 1, 1, 2).setValues([['Clave', 'Valor']]).setFontWeight('bold').setBackground('#1C1917').setFontColor('#FFFFFF');
+  hoja.setFrozenRows(1);
+
+  const existentes = {};
+  const lastRow = hoja.getLastRow();
+  if (lastRow >= 2) {
+    const vals = hoja.getRange(2, 1, lastRow - 1, 2).getValues();
+    vals.forEach(function (row) {
+      const k = String(row[0] || '').trim();
+      if (k) existentes[k] = row[1];
+    });
+  }
+
+  const faltantes = [];
+  defaults.forEach(function (pair) {
+    if (!Object.prototype.hasOwnProperty.call(existentes, pair[0])) {
+      faltantes.push(pair);
+    }
+  });
+
+  if (faltantes.length > 0) {
+    const start = Math.max(lastRow + 1, 2);
+    hoja.getRange(start, 1, faltantes.length, 2).setValues(faltantes);
+  }
+
+  hoja.setColumnWidth(1, 190);
+  hoja.setColumnWidth(2, 240);
+  return hoja;
+}
+
+function obtenerConfigPublica() {
+  const config = {
+    precioUnidad: CONFIG.PRECIO_UNIDAD_DEFAULT,
+    precioDocena: CONFIG.PRECIO_DOCENA_DEFAULT,
+    envioHabilitado: true,
+    aliasTransferencia: CONFIG.ALIAS_DEFAULT,
+    titularTransferencia: CONFIG.TITULAR_DEFAULT,
+    saboresActivos: {
+      pollo: true,
+      carne: true,
+      queso: true,
+      mondongo: true,
+      matambre: true,
+      osobuco: true,
+    },
+  };
+
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const hoja = ss.getSheetByName(CONFIG.HOJA_CONFIG);
+    if (!hoja || hoja.getLastRow() < 2) {
+      return config;
+    }
+
+    const vals = hoja.getRange(2, 1, hoja.getLastRow() - 1, 2).getValues();
+    const map = {};
+    vals.forEach(function (row) {
+      const k = String(row[0] || '').trim();
+      if (k) map[k] = row[1];
+    });
+
+    const pUni = Number(map.precioUnidad);
+    if (Number.isFinite(pUni) && pUni > 0) config.precioUnidad = Math.round(pUni);
+
+    const pDoc = Number(map.precioDocena);
+    if (Number.isFinite(pDoc) && pDoc > 0) config.precioDocena = Math.round(pDoc);
+
+    if (map.envioHabilitado !== undefined) {
+      config.envioHabilitado = esSi(map.envioHabilitado);
+    }
+
+    const alias = limpiarTexto(map.aliasTransferencia, 80);
+    if (alias) config.aliasTransferencia = alias;
+
+    const titular = limpiarTexto(map.titularTransferencia, 100);
+    if (titular) config.titularTransferencia = titular;
+
+    CONFIG.SABORES_IDS.forEach(function (id) {
+      const k = 'sabor_' + id;
+      if (map[k] !== undefined) {
+        config.saboresActivos[id] = esSi(map[k]);
+      }
+    });
+  } catch (err) {
+    // Si la hoja aún no se creó, devuelve valores por defecto
+  }
+
+  return config;
+}
+
+function esSi(valor) {
+  const v = String(valor || '').trim().toLowerCase();
+  return v === 'sí' || v === 'si' || v === 'true' || v === '1';
 }
 
 /**
- * Endpoint GET mínimo: NO expone ni lee pedidos.
+ * Endpoint GET público: devuelve SOLO configuración pública (precios, sabores,
+ * envío y datos de cobro). Nunca lee ni expone los pedidos.
  */
 function doGet() {
   return responderJSON({
     ok: true,
     servicio: 'Nora Empanadas - Registro de pedidos',
+    config: obtenerConfigPublica(),
   });
 }
 
 /**
  * Ejecutar una sola vez desde el editor de Apps Script para guardar la clave
  * del panel de dueño como hash con sal en ScriptProperties.
- * Ejemplo: llamar desde el editor reemplazando el valor por tu propia clave
- * (mínimo 6 caracteres) y luego borrar el literal del editor.
  */
 function configurarClaveDueno(nuevaClave) {
   const clave = String(nuevaClave || '').trim();
@@ -276,12 +365,12 @@ function configurarClaveDueno(nuevaClave) {
 
 /**
  * Atajo para ejecutar desde el botón "Ejecutar" del editor de Apps Script:
- * 1. Cambiá el texto ESCRIBI_TU_CLAVE_AQUI por tu clave (mínimo 6 caracteres).
- * 2. Elegí "guardarMiClaveDesdeAca" arriba y tocá "Ejecutar" una sola vez.
- * 3. Después volvé a dejar el texto como ESCRIBI_TU_CLAVE_AQUI y guardá.
+ * 1. Cambiá ESCRIBI_TU_CLAVE_AQUI por tu clave (mínimo 6 caracteres).
+ * 2. Elegí "guardarMiClaveDesdeAca" arriba y tocá "Ejecutar" una vez.
+ * 3. Volvé a dejar ESCRIBI_TU_CLAVE_AQUI y guardá.
  */
 function guardarMiClaveDesdeAca() {
-  const miClave = 'Muna2027';
+  const miClave = 'ESCRIBI_TU_CLAVE_AQUI';
   if (!miClave || miClave === 'ESCRIBI_TU_CLAVE_AQUI') {
     throw new Error('Primero reemplazá ESCRIBI_TU_CLAVE_AQUI por tu clave real.');
   }
@@ -290,9 +379,11 @@ function guardarMiClaveDesdeAca() {
 
 /**
  * Endpoint POST:
- * - action "crearPedido" (o sin action): público, valida y agrega un pedido nuevo.
- * - action "listarPedidos": requiere clave de dueño verificada en servidor.
- * - action "actualizarPedido": requiere clave de dueño verificada en servidor.
+ * - crearPedido (público)
+ * - obtenerConfig (público, solo lee Configuracion)
+ * - listarPedidos (clave de dueño)
+ * - actualizarPedido (clave de dueño)
+ * - guardarConfiguracion (clave de dueño)
  */
 function doPost(e) {
   try {
@@ -309,11 +400,17 @@ function doPost(e) {
 
     const action = String(data.action || 'crearPedido').trim();
 
+    if (action === 'obtenerConfig') {
+      return responderJSON({ ok: true, config: obtenerConfigPublica() });
+    }
     if (action === 'listarPedidos') {
       return manejarListarPedidos(data);
     }
     if (action === 'actualizarPedido') {
       return manejarActualizarPedido(data);
+    }
+    if (action === 'guardarConfiguracion') {
+      return manejarGuardarConfiguracion(data);
     }
     if (action !== 'crearPedido') {
       return responderJSON({ ok: false, error: 'Acción no permitida.' });
@@ -332,22 +429,17 @@ function manejarCrearPedido(data) {
   }
 
   try {
-    // Validación de cliente
+    const cfg = obtenerConfigPublica();
+
     const cliente = limpiarTexto(data.cliente, 100);
     if (!cliente) {
       return responderJSON({ ok: false, error: 'El nombre del cliente es obligatorio.' });
     }
 
-    // Validación de fecha de entrega (sábados, domingos, feriados y vísperas; no pasadas)
-    const fechaEntrega = String(data.fechaEntrega || '').trim();
-    if (!esFechaValidaParaPedido(fechaEntrega)) {
-      return responderJSON({
-        ok: false,
-        error: 'La fecha debe ser hoy o posterior, y corresponder a un sábado, domingo, feriado nacional o día previo al feriado.',
-      });
-    }
+    // Fecha siempre fijada al día de hoy en el servidor (sin selector manual)
+    const fechaEntrega = Utilities.formatDate(new Date(), CONFIG.ZONA_HORARIA, 'yyyy-MM-dd');
 
-    // Validación de horario
+    // Validación de horario (estimativo 10 a 17 hs u otro horario sujeto a confirmación)
     const otroHorario = Boolean(data.otroHorario);
     let horario = limpiarTexto(data.horario, 60);
     if (!horario) {
@@ -360,53 +452,69 @@ function manejarCrearPedido(data) {
       }
       const hora = Number(m[1]);
       if (hora < CONFIG.HORARIO_INICIO || hora > CONFIG.HORARIO_FIN) {
-        return responderJSON({ ok: false, error: 'El horario habitual debe estar entre las 9 y las 18 hs.' });
+        return responderJSON({
+          ok: false,
+          error: 'El horario estimativo debe estar entre las 10 y las 17 hs.',
+        });
       }
-      horario = `${String(hora).padStart(2, '0')}:${m[2]} hs`;
+      horario = String(hora).padStart(2, '0') + ':' + m[2] + ' hs (estimativo)';
     } else {
-      horario = `${horario} (sujeto a confirmación)`;
+      horario = horario + ' (sujeto a confirmación)';
     }
 
-    // Validación de cantidades
-    const pollo = enteroNoNegativo(data.pollo);
-    const carne = enteroNoNegativo(data.carne);
-    const queso = enteroNoNegativo(data.queso);
-    if (pollo === null || carne === null || queso === null) {
-      return responderJSON({ ok: false, error: 'Las cantidades deben ser números enteros mayores o iguales a 0.' });
+    // Validación de cantidades de los 6 sabores
+    const cantidades = {};
+    let totalUnidades = 0;
+
+    for (let i = 0; i < CONFIG.SABORES_IDS.length; i++) {
+      const id = CONFIG.SABORES_IDS[i];
+      const cant = enteroNoNegativo(data[id]);
+      if (cant === null) {
+        return responderJSON({ ok: false, error: 'Las cantidades deben ser números enteros mayores o iguales a 0.' });
+      }
+      if (cant > CONFIG.MAX_UNIDADES_POR_SABOR) {
+        return responderJSON({ ok: false, error: 'La cantidad por sabor excede el máximo permitido.' });
+      }
+      if (cant > 0 && !cfg.saboresActivos[id]) {
+        return responderJSON({ ok: false, error: 'El sabor "' + id + '" no está disponible en este momento.' });
+      }
+      cantidades[id] = cant;
+      totalUnidades += cant;
     }
-    if (
-      pollo > CONFIG.MAX_UNIDADES_POR_SABOR ||
-      carne > CONFIG.MAX_UNIDADES_POR_SABOR ||
-      queso > CONFIG.MAX_UNIDADES_POR_SABOR
-    ) {
-      return responderJSON({ ok: false, error: 'La cantidad por sabor excede el máximo permitido.' });
-    }
-    const totalUnidades = pollo + carne + queso;
+
     if (totalUnidades <= 0) {
       return responderJSON({ ok: false, error: 'El pedido debe tener al menos 1 empanada.' });
     }
 
-    // Validación de aderezo
+    // Aderezo
     const aji = String(data.aji || '').trim().toLowerCase();
     if (aji !== 'con ají' && aji !== 'sin ají') {
       return responderJSON({ ok: false, error: 'Opción de ají inválida.' });
     }
 
-    // Validación de envío y dirección
+    // Envío (respetando si está habilitado en Configuracion)
     const envio = Boolean(data.envio);
+    if (envio && !cfg.envioHabilitado) {
+      return responderJSON({ ok: false, error: 'El envío a domicilio no está disponible en este momento.' });
+    }
     const direccion = envio ? limpiarTexto(data.direccion, 200) : '';
     if (envio && !direccion) {
       return responderJSON({ ok: false, error: 'La dirección es obligatoria cuando se solicita envío.' });
     }
 
+    // Forma de pago
+    const formaPagoRaw = String(data.formaPago || 'Efectivo').trim();
+    if (CONFIG.FORMAS_PAGO.indexOf(formaPagoRaw) === -1) {
+      return responderJSON({ ok: false, error: 'Forma de pago inválida.' });
+    }
+
     const observaciones = limpiarTexto(data.observaciones || '', 400);
 
-    // Recálculo estricto del total con precios propios del servidor
+    // Recálculo estricto del total en el servidor usando los precios de Configuracion
     const docenas = Math.floor(totalUnidades / 12);
     const sueltas = totalUnidades % 12;
-    const totalCalculado = docenas * CONFIG.PRECIO_DOCENA + sueltas * CONFIG.PRECIO_UNIDAD;
+    const totalCalculado = docenas * cfg.precioDocena + sueltas * cfg.precioUnidad;
 
-    // Obtener/crear hoja "Pedidos"
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     let pedidos = ss.getSheetByName(CONFIG.HOJA_PEDIDOS);
     if (!pedidos) {
@@ -418,27 +526,30 @@ function manejarCrearPedido(data) {
     const fechaCarga = new Date();
 
     const fila = [
-      numeroPedido,
-      fechaCarga,
-      sanitizarCelda(cliente),
-      fechaEntrega,
-      sanitizarCelda(horario),
-      pollo,
-      carne,
-      queso,
-      aji === 'con ají' ? 'Con ají' : 'Sin ají',
-      envio ? 'Sí' : 'No',
-      sanitizarCelda(direccion),
-      totalCalculado,
-      'Pendiente',
-      'No',
-      sanitizarCelda(observaciones),
+      numeroPedido,                    // A
+      fechaCarga,                      // B
+      sanitizarCelda(cliente),         // C
+      fechaEntrega,                    // D
+      sanitizarCelda(horario),         // E
+      cantidades.pollo,                // F
+      cantidades.carne,                // G
+      cantidades.queso,                // H
+      aji === 'con ají' ? 'Con ají' : 'Sin ají', // I
+      envio ? 'Sí' : 'No',             // J
+      sanitizarCelda(direccion),       // K
+      totalCalculado,                  // L
+      'Pendiente',                     // M
+      'No',                            // N
+      sanitizarCelda(observaciones),   // O
+      cantidades.mondongo,             // P
+      cantidades.matambre,             // Q
+      cantidades.osobuco,              // R
+      formaPagoRaw,                    // S
     ];
 
     pedidos.appendRow(fila);
     const ultimaFila = pedidos.getLastRow();
 
-    // Asegurar validación desplegable y formatos en la fila nueva
     const reglaEstado = SpreadsheetApp.newDataValidation()
       .requireValueInList(CONFIG.ESTADOS, true)
       .setAllowInvalid(false)
@@ -447,20 +558,24 @@ function manejarCrearPedido(data) {
       .requireValueInList(CONFIG.PAGADO_OPCIONES, true)
       .setAllowInvalid(false)
       .build();
+    const reglaPago = SpreadsheetApp.newDataValidation()
+      .requireValueInList(CONFIG.FORMAS_PAGO, true)
+      .setAllowInvalid(false)
+      .build();
 
     pedidos.getRange(ultimaFila, 2).setNumberFormat('dd/mm/yyyy hh:mm');
     pedidos.getRange(ultimaFila, 4).setNumberFormat('yyyy-mm-dd');
     pedidos.getRange(ultimaFila, 12).setNumberFormat('$#,##0');
     pedidos.getRange(ultimaFila, 13).setDataValidation(reglaEstado);
     pedidos.getRange(ultimaFila, 14).setDataValidation(reglaPagado);
+    pedidos.getRange(ultimaFila, 19).setDataValidation(reglaPago);
 
     return responderJSON({
       ok: true,
       numeroPedido: numeroPedido,
       total: totalCalculado,
+      fechaEntrega: fechaEntrega,
     });
-  } catch (err) {
-    return responderJSON({ ok: false, error: 'Error interno al registrar el pedido.' });
   } finally {
     lock.releaseLock();
   }
@@ -474,16 +589,14 @@ function manejarListarPedidos(data) {
 
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const pedidos = ss.getSheetByName(CONFIG.HOJA_PEDIDOS);
-  if (!pedidos) {
-    return responderJSON({ ok: true, pedidos: [] });
+  const config = obtenerConfigPublica();
+
+  if (!pedidos || pedidos.getLastRow() < 2) {
+    return responderJSON({ ok: true, pedidos: [], config: config });
   }
 
   const ultimaFila = pedidos.getLastRow();
-  if (ultimaFila < 2) {
-    return responderJSON({ ok: true, pedidos: [] });
-  }
-
-  const valores = pedidos.getRange(2, 1, ultimaFila - 1, 15).getValues();
+  const valores = pedidos.getRange(2, 1, ultimaFila - 1, 19).getValues();
   const lista = [];
 
   for (let i = 0; i < valores.length; i++) {
@@ -507,13 +620,16 @@ function manejarListarPedidos(data) {
       estado: String(fila[12] || 'Pendiente'),
       pagado: String(fila[13] || 'No'),
       observaciones: String(fila[14] || ''),
+      mondongo: Number(fila[15] || 0),
+      matambre: Number(fila[16] || 0),
+      osobuco: Number(fila[17] || 0),
+      formaPago: String(fila[18] || 'Efectivo'),
     });
   }
 
-  // Mostrar primero los pedidos más recientes
   lista.reverse();
 
-  return responderJSON({ ok: true, pedidos: lista });
+  return responderJSON({ ok: true, pedidos: lista, config: config });
 }
 
 function manejarActualizarPedido(data) {
@@ -557,15 +673,11 @@ function manejarActualizarPedido(data) {
   try {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const pedidos = ss.getSheetByName(CONFIG.HOJA_PEDIDOS);
-    if (!pedidos) {
-      return responderJSON({ ok: false, error: 'No se encontró la hoja de pedidos.' });
-    }
-
-    const ultimaFila = pedidos.getLastRow();
-    if (ultimaFila < 2) {
+    if (!pedidos || pedidos.getLastRow() < 2) {
       return responderJSON({ ok: false, error: 'Pedido no encontrado.' });
     }
 
+    const ultimaFila = pedidos.getLastRow();
     const numeros = pedidos.getRange(2, 1, ultimaFila - 1, 1).getValues();
     let filaEncontrada = -1;
     for (let i = 0; i < numeros.length; i++) {
@@ -586,14 +698,82 @@ function manejarActualizarPedido(data) {
       pedidos.getRange(filaEncontrada, 14).setValue(nuevoPagado);
     }
 
-    const estadoActual = String(pedidos.getRange(filaEncontrada, 13).getValue() || 'Pendiente');
-    const pagadoActual = String(pedidos.getRange(filaEncontrada, 14).getValue() || 'No');
-
     return responderJSON({
       ok: true,
       numeroPedido: numeroPedido,
-      estado: estadoActual,
-      pagado: pagadoActual,
+      estado: String(pedidos.getRange(filaEncontrada, 13).getValue() || 'Pendiente'),
+      pagado: String(pedidos.getRange(filaEncontrada, 14).getValue() || 'No'),
+    });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function manejarGuardarConfiguracion(data) {
+  const auth = verificarClaveDueno(data.clave);
+  if (!auth.ok) {
+    return responderJSON(auth);
+  }
+
+  const incoming = data.config || {};
+  const precioUnidad = enteroPositivo(incoming.precioUnidad, 1000000);
+  const precioDocena = enteroPositivo(incoming.precioDocena, 10000000);
+  if (precioUnidad === null || precioDocena === null) {
+    return responderJSON({ ok: false, error: 'Los precios deben ser números enteros mayores a 0.' });
+  }
+
+  const envioHabilitado = Boolean(incoming.envioHabilitado);
+  const aliasTransferencia = limpiarTexto(incoming.aliasTransferencia, 80);
+  const titularTransferencia = limpiarTexto(incoming.titularTransferencia, 100);
+  if (!aliasTransferencia || !titularTransferencia) {
+    return responderJSON({ ok: false, error: 'El alias y el nombre del titular son obligatorios.' });
+  }
+
+  const saboresIncoming = incoming.saboresActivos || {};
+  const saboresActivos = {};
+  CONFIG.SABORES_IDS.forEach(function (id) {
+    saboresActivos[id] = Boolean(saboresIncoming[id]);
+  });
+
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) {
+    return responderJSON({ ok: false, error: 'El servidor está ocupado, intentá nuevamente.' });
+  }
+
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const hoja = asegurarHojaConfig(ss);
+
+    const filas = [
+      ['precioUnidad', precioUnidad],
+      ['precioDocena', precioDocena],
+      ['envioHabilitado', envioHabilitado ? 'Sí' : 'No'],
+      ['aliasTransferencia', sanitizarCelda(aliasTransferencia)],
+      ['titularTransferencia', sanitizarCelda(titularTransferencia)],
+      ['sabor_pollo', saboresActivos.pollo ? 'Sí' : 'No'],
+      ['sabor_carne', saboresActivos.carne ? 'Sí' : 'No'],
+      ['sabor_queso', saboresActivos.queso ? 'Sí' : 'No'],
+      ['sabor_mondongo', saboresActivos.mondongo ? 'Sí' : 'No'],
+      ['sabor_matambre', saboresActivos.matambre ? 'Sí' : 'No'],
+      ['sabor_osobuco', saboresActivos.osobuco ? 'Sí' : 'No'],
+    ];
+
+    const lastRow = hoja.getLastRow();
+    if (lastRow >= 2) {
+      hoja.getRange(2, 1, lastRow - 1, 2).clearContent();
+    }
+    hoja.getRange(2, 1, filas.length, 2).setValues(filas);
+
+    return responderJSON({
+      ok: true,
+      config: {
+        precioUnidad: precioUnidad,
+        precioDocena: precioDocena,
+        envioHabilitado: envioHabilitado,
+        aliasTransferencia: aliasTransferencia,
+        titularTransferencia: titularTransferencia,
+        saboresActivos: saboresActivos,
+      },
     });
   } finally {
     lock.releaseLock();
@@ -635,7 +815,7 @@ function verificarClaveDueno(claveRecibida) {
   if (!salt || !hashGuardado) {
     return {
       ok: false,
-      error: 'Todavía no se configuró la clave de dueño. Ejecutá configurarClaveDueno en Apps Script.',
+      error: 'Todavía no se configuró la clave de dueño. Ejecutá guardarMiClaveDesdeAca en Apps Script.',
     };
   }
   const clave = String(claveRecibida || '').trim();
@@ -663,38 +843,6 @@ function siguienteNumeroPedido() {
   return 'NE-' + String(actual).padStart(4, '0');
 }
 
-function esFechaValidaParaPedido(iso) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false;
-  const hoyISO = Utilities.formatDate(new Date(), CONFIG.ZONA_HORARIA, 'yyyy-MM-dd');
-  if (iso < hoyISO) return false;
-
-  const partes = iso.split('-').map(Number);
-  const dt = new Date(partes[0], partes[1] - 1, partes[2], 12, 0, 0);
-  if (
-    dt.getFullYear() !== partes[0] ||
-    dt.getMonth() !== partes[1] - 1 ||
-    dt.getDate() !== partes[2]
-  ) {
-    return false;
-  }
-
-  const dia = dt.getDay();
-  const esFinde = dia === 0 || dia === 6;
-  const esFeriado = Object.prototype.hasOwnProperty.call(CONFIG.FERIADOS_ARGENTINA, iso);
-
-  // Día previo al feriado (víspera)
-  const manana = new Date(partes[0], partes[1] - 1, partes[2] + 1, 12, 0, 0);
-  const mananaISO =
-    manana.getFullYear() +
-    '-' +
-    String(manana.getMonth() + 1).padStart(2, '0') +
-    '-' +
-    String(manana.getDate()).padStart(2, '0');
-  const esVispera = Object.prototype.hasOwnProperty.call(CONFIG.FERIADOS_ARGENTINA, mananaISO);
-
-  return esFinde || esFeriado || esVispera;
-}
-
 function enteroNoNegativo(valor) {
   if (valor === '' || valor === null || valor === undefined) return 0;
   const n = Number(valor);
@@ -702,11 +850,17 @@ function enteroNoNegativo(valor) {
   return n;
 }
 
+function enteroPositivo(valor, maxVal) {
+  const n = Number(valor);
+  if (!Number.isFinite(n) || !Number.isInteger(n) || n <= 0 || n > maxVal) return null;
+  return n;
+}
+
 function limpiarTexto(valor, maxLen) {
   return String(valor || '').replace(/\r?\n/g, ' ').trim().slice(0, maxLen);
 }
 
-// Previene inyección de fórmulas en Google Sheets si el usuario escribe =, +, -, @ al inicio
+// Previene inyección de fórmulas en Google Sheets si un texto empieza con =, +, -, @
 function sanitizarCelda(texto) {
   if (!texto) return '';
   if (/^[=+\-@\t\r]/.test(texto)) {

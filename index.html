@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>NORA EMPANADAS — Pedidos</title>
-    <meta name="description" content="Pedí empanadas caseras al horno de pollo, carne y queso de NORA EMPANADAS. Pedidos solo para fines de semana y feriados nacionales." />
+    <meta name="description" content="Pedí empanadas caseras al horno de pollo, carne, queso, mondongo, matambre y osobuco de NORA EMPANADAS. Horario estimativo de 10 a 17 hs." />
     <meta property="og:title" content="NORA EMPANADAS — Pedidos" />
-    <meta property="og:description" content="Empanadas caseras al horno por unidad ($1.000) o docena ($12.000). Pedidos para fines de semana y feriados por WhatsApp." />
+    <meta property="og:description" content="Empanadas caseras al horno de pollo, carne, queso, mondongo, matambre y osobuco. Pedidos del día por WhatsApp." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#1C1917" />
@@ -23,16 +23,14 @@
         --canvas: #F7F6F3;
         --surface: #FFFFFF;
         --surface-subtle: #EFECE6;
-        --surface-hover: #E7E3DA;
         --border: #E2DED5;
         --border-strong: #C9C2B6;
         --ink: #1C1917;
-        --ink-muted: #57524B;
-        --ink-soft: #6C665E;
+        --ink-muted: #524D46;
+        --ink-soft: #666058;
         --accent: #B45309;
         --accent-hover: #92400E;
         --accent-soft: #FDF4E8;
-        --accent-border: #EAC28E;
         --whatsapp: #186A43;
         --whatsapp-hover: #125334;
         --danger: #B42318;
@@ -41,6 +39,9 @@
         --warning-bg: #FCF6EB;
         --warning-border: #E5C896;
         --warning-ink: #7A4100;
+        --transfer-bg: #F3F7FB;
+        --transfer-border: #C4D8EE;
+        --transfer-ink: #173F6B;
         --radius-card: 16px;
         --radius-control: 12px;
         --radius-sm: 10px;
@@ -136,7 +137,7 @@
         }
       }
 
-      /* Top bar (3-zone contract) */
+      /* Top bar */
       .site-header {
         background-color: var(--surface);
         border-bottom: 1px solid var(--border);
@@ -163,7 +164,7 @@
       .nav-links {
         display: none;
         align-items: center;
-        gap: 28px;
+        gap: 26px;
         font-size: 0.92rem;
         font-weight: 500;
         color: var(--ink-muted);
@@ -212,7 +213,7 @@
         }
       }
 
-      /* Prominent weekend/holiday notice */
+      /* Franja superior destacada */
       .notice-strip {
         background-color: var(--ink);
         color: #FAF9F6;
@@ -225,9 +226,8 @@
         align-items: center;
         justify-content: center;
         gap: 10px;
-        font-size: 0.9rem;
-        font-weight: 600;
-        letter-spacing: 0.005em;
+        font-size: 0.92rem;
+        font-weight: 700;
         text-align: center;
       }
 
@@ -270,8 +270,8 @@
       }
 
       .hero-kicker {
-        font-size: 0.85rem;
-        font-weight: 500;
+        font-size: 0.88rem;
+        font-weight: 600;
         color: var(--accent);
         margin: 0 0 8px;
       }
@@ -300,14 +300,11 @@
         flex-wrap: wrap;
         align-items: center;
         gap: 6px 12px;
-        font-size: 0.94rem;
+        font-size: 0.98rem;
+        font-weight: 700;
         color: var(--ink);
         padding-top: 14px;
         border-top: 1px solid var(--border);
-      }
-
-      .hero-meta strong {
-        font-weight: 700;
       }
 
       .hero-meta .sep {
@@ -351,8 +348,8 @@
         text-align: center;
         background: linear-gradient(145deg, #F0EAE0 0%, #E0D5C3 100%);
         color: var(--ink-muted);
-        font-size: 0.85rem;
-        font-weight: 600;
+        font-size: 0.88rem;
+        font-weight: 700;
       }
 
       .img-fallback svg {
@@ -372,7 +369,7 @@
 
       /* Main layout */
       .main-layout {
-        padding: 20px 0 108px;
+        padding: 20px 0 112px;
         display: grid;
         grid-template-columns: 1fr;
         gap: 24px;
@@ -382,7 +379,7 @@
       @media (min-width: 1024px) {
         .main-layout {
           padding: 20px 0 64px;
-          grid-template-columns: minmax(0, 1.45fr) minmax(340px, 0.85fr);
+          grid-template-columns: minmax(0, 1.4fr) minmax(350px, 0.9fr);
           gap: 32px;
         }
       }
@@ -393,7 +390,6 @@
         gap: 20px;
       }
 
-      /* Section cards (single elevation) */
       .section-card {
         background-color: var(--surface);
         border: 1px solid var(--border);
@@ -420,25 +416,26 @@
 
       .section-title {
         font-family: var(--font-display);
-        font-size: 1.32rem;
-        font-weight: 600;
+        font-size: 1.38rem;
+        font-weight: 700;
         letter-spacing: -0.015em;
         margin: 0;
         color: var(--ink);
       }
 
       .section-hint {
-        font-size: 0.85rem;
-        color: var(--ink-soft);
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--ink-muted);
         white-space: nowrap;
       }
 
       .btn-text-subtle {
-        min-height: 36px;
-        padding: 4px 8px;
+        min-height: 38px;
+        padding: 4px 10px;
         border-radius: 8px;
-        font-size: 0.85rem;
-        font-weight: 600;
+        font-size: 0.9rem;
+        font-weight: 700;
         color: var(--accent);
         white-space: nowrap;
         transition: background-color 150ms var(--ease);
@@ -448,7 +445,7 @@
         background-color: var(--accent-soft);
       }
 
-      /* Flavor list (separated by hairlines, no cards-within-cards) */
+      /* Lista de sabores (contenido del pedido un punto más grande y en negrita) */
       .flavor-list {
         display: flex;
         flex-direction: column;
@@ -458,7 +455,7 @@
         display: grid;
         grid-template-columns: 88px 1fr;
         gap: 14px;
-        padding: 16px 0;
+        padding: 18px 0;
         border-bottom: 1px solid var(--border);
         align-items: start;
       }
@@ -474,7 +471,7 @@
 
       @media (min-width: 640px) {
         .flavor-item {
-          grid-template-columns: 124px 1fr;
+          grid-template-columns: 128px 1fr;
           gap: 18px;
         }
       }
@@ -509,7 +506,7 @@
       }
 
       .flavor-name {
-        font-size: 1.08rem;
+        font-size: 1.2rem;
         font-weight: 700;
         color: var(--ink);
         margin: 0;
@@ -517,12 +514,13 @@
 
       .flavor-desc {
         margin: 2px 0 0;
-        font-size: 0.86rem;
+        font-size: 0.94rem;
+        font-weight: 600;
         color: var(--ink-muted);
       }
 
       .flavor-subtotal {
-        font-size: 0.92rem;
+        font-size: 1.06rem;
         font-weight: 700;
         color: var(--ink);
         white-space: nowrap;
@@ -531,7 +529,6 @@
 
       .flavor-subtotal.empty {
         color: var(--ink-soft);
-        font-weight: 500;
       }
 
       .stepper-pair {
@@ -561,14 +558,15 @@
       }
 
       .stepper-label-title {
-        font-size: 0.86rem;
-        font-weight: 600;
+        font-size: 0.96rem;
+        font-weight: 700;
         color: var(--ink);
       }
 
       .stepper-label-price {
-        font-size: 0.78rem;
-        color: var(--ink-soft);
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--ink-muted);
       }
 
       .stepper {
@@ -587,8 +585,8 @@
         border-radius: 8px;
         background-color: var(--surface);
         color: var(--ink);
-        font-size: 1.25rem;
-        font-weight: 600;
+        font-size: 1.3rem;
+        font-weight: 700;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -616,20 +614,27 @@
       .stepper-value {
         min-width: 34px;
         text-align: center;
-        font-size: 1rem;
+        font-size: 1.08rem;
         font-weight: 700;
         color: var(--ink);
         user-select: none;
       }
 
       .flavor-unit-summary {
-        font-size: 0.82rem;
-        color: var(--accent);
-        font-weight: 600;
+        font-size: 0.92rem;
+        color: var(--accent-hover);
+        font-weight: 700;
         min-height: 1.2em;
       }
 
-      /* Segmented control (Aderezo) */
+      .empty-flavors {
+        padding: 18px 0;
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+      }
+
+      /* Segmented control (Aderezo & Forma de pago) */
       .segmented {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -652,14 +657,14 @@
       }
 
       .segmented-label {
-        min-height: 46px;
+        min-height: 48px;
         padding: 10px 14px;
         border-radius: 9px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 0.95rem;
-        font-weight: 600;
+        font-size: 1.02rem;
+        font-weight: 700;
         color: var(--ink-muted);
         cursor: pointer;
         user-select: none;
@@ -670,7 +675,7 @@
       .segmented-option input:checked + .segmented-label {
         background-color: var(--surface);
         color: var(--ink);
-        box-shadow: 0 1px 3px rgba(28, 25, 23, 0.1);
+        box-shadow: 0 1px 3px rgba(28, 25, 23, 0.12);
       }
 
       .segmented-option input:focus-visible + .segmented-label {
@@ -678,7 +683,7 @@
         outline-offset: 2px;
       }
 
-      /* Fields & controls */
+      /* Fields */
       .field-group {
         display: flex;
         flex-direction: column;
@@ -692,15 +697,39 @@
       }
 
       .field-label {
-        font-size: 0.92rem;
-        font-weight: 600;
+        font-size: 1rem;
+        font-weight: 700;
         color: var(--ink);
       }
 
       .field-sublabel {
-        font-size: 0.84rem;
+        font-size: 0.9rem;
+        font-weight: 600;
         color: var(--ink-muted);
         margin: -2px 0 2px;
+      }
+
+      .today-box {
+        padding: 14px 16px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background-color: var(--canvas);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .today-box-label {
+        font-size: 0.94rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+      }
+
+      .today-box-date {
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--ink);
       }
 
       .input,
@@ -713,6 +742,7 @@
         background-color: var(--surface);
         color: var(--ink);
         font-size: 1rem;
+        font-weight: 600;
         transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
       }
 
@@ -724,7 +754,8 @@
 
       .input::placeholder,
       .textarea::placeholder {
-        color: #8C857B;
+        color: #847D73;
+        font-weight: 400;
       }
 
       .input:focus,
@@ -740,90 +771,22 @@
         background-color: #FFFBFA;
       }
 
-      /* Quick date buttons */
-      .date-grid {
+      /* Horario estimativo de 10 a 17 hs (8 slots → 4x2 simétrico) */
+      .time-grid {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: 8px;
       }
 
-      @media (min-width: 640px) {
-        .date-grid {
-          grid-template-columns: repeat(3, 1fr);
-        }
-      }
-
-      .choice-btn {
-        min-height: 54px;
-        padding: 10px 12px;
-        border-radius: var(--radius-sm);
-        border: 1px solid var(--border);
-        background-color: var(--canvas);
-        color: var(--ink);
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-        text-align: left;
-        gap: 2px;
-        transition: border-color 150ms var(--ease), background-color 150ms var(--ease), color 150ms var(--ease);
-        -webkit-tap-highlight-color: transparent;
-      }
-
-      .choice-btn:hover {
-        border-color: var(--border-strong);
-        background-color: var(--surface-subtle);
-      }
-
-      .choice-btn.is-active {
-        background-color: var(--ink);
-        border-color: var(--ink);
-        color: var(--surface);
-      }
-
-      .choice-btn-main {
-        font-size: 0.92rem;
-        font-weight: 600;
-        line-height: 1.2;
-        white-space: nowrap;
-      }
-
-      .choice-btn-sub {
-        font-size: 0.76rem;
-        color: var(--ink-soft);
-        line-height: 1.2;
-        max-width: 100%;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      .choice-btn.is-active .choice-btn-sub {
-        color: #E2DED5;
-      }
-
-      /* Time slot buttons */
-      .time-grid {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        gap: 6px;
-      }
-
-      @media (max-width: 380px) {
-        .time-grid {
-          grid-template-columns: repeat(4, 1fr);
-        }
-      }
-
       .time-btn {
-        min-height: 44px;
-        padding: 8px 4px;
+        min-height: 46px;
+        padding: 8px 6px;
         border-radius: 9px;
         border: 1px solid var(--border);
         background-color: var(--canvas);
         color: var(--ink);
-        font-size: 0.88rem;
-        font-weight: 600;
+        font-size: 0.96rem;
+        font-weight: 700;
         white-space: nowrap;
         transition: border-color 150ms var(--ease), background-color 150ms var(--ease), color 150ms var(--ease);
         -webkit-tap-highlight-color: transparent;
@@ -840,7 +803,7 @@
         color: var(--surface);
       }
 
-      /* Toggle switch row */
+      /* Toggle switch */
       .toggle-row {
         display: flex;
         align-items: center;
@@ -859,13 +822,14 @@
       }
 
       .toggle-title {
-        font-size: 0.96rem;
-        font-weight: 600;
+        font-size: 1.02rem;
+        font-weight: 700;
         color: var(--ink);
       }
 
       .toggle-desc {
-        font-size: 0.84rem;
+        font-size: 0.9rem;
+        font-weight: 600;
         color: var(--ink-muted);
       }
 
@@ -920,10 +884,65 @@
         outline-offset: 2px;
       }
 
-      /* Inline notices & errors */
+      /* Transferencia box */
+      .transfer-box {
+        margin-top: 12px;
+        padding: 16px;
+        border-radius: var(--radius-control);
+        border: 1px solid var(--transfer-border);
+        background-color: var(--transfer-bg);
+        color: var(--transfer-ink);
+        display: none;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .transfer-box.is-open {
+        display: flex;
+      }
+
+      .transfer-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 12px;
+      }
+
+      .transfer-label {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #2B527A;
+      }
+
+      .transfer-value {
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--transfer-ink);
+        word-break: break-word;
+      }
+
+      .btn-copy-alias {
+        min-height: 40px;
+        padding: 6px 14px;
+        border-radius: 8px;
+        border: 1px solid #9FC0E2;
+        background-color: #FFFFFF;
+        color: var(--transfer-ink);
+        font-size: 0.9rem;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: background-color 140ms var(--ease);
+      }
+
+      .btn-copy-alias:hover {
+        background-color: #E7F0FA;
+      }
+
+      /* Avisos y errores */
       .field-error {
-        font-size: 0.84rem;
-        font-weight: 600;
+        font-size: 0.9rem;
+        font-weight: 700;
         color: var(--danger);
         margin-top: 2px;
         display: none;
@@ -933,17 +952,6 @@
         display: block;
       }
 
-      .field-note {
-        font-size: 0.85rem;
-        color: var(--ink-muted);
-        margin: 2px 0 0;
-      }
-
-      .field-note.is-holiday {
-        color: var(--accent-hover);
-        font-weight: 600;
-      }
-
       .callout {
         margin-top: 10px;
         padding: 12px 14px;
@@ -951,8 +959,8 @@
         border: 1px solid var(--warning-border);
         background-color: var(--warning-bg);
         color: var(--warning-ink);
-        font-size: 0.9rem;
-        font-weight: 600;
+        font-size: 0.94rem;
+        font-weight: 700;
         display: flex;
         align-items: center;
         gap: 10px;
@@ -964,6 +972,16 @@
         flex-shrink: 0;
       }
 
+      .delivery-disabled-note {
+        padding: 14px 16px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background-color: var(--canvas);
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+      }
+
       .reveal-panel {
         margin-top: 12px;
         display: none;
@@ -973,20 +991,7 @@
         display: block;
       }
 
-      .date-custom-row {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        margin-top: 10px;
-      }
-
-      .date-custom-label {
-        font-size: 0.82rem;
-        font-weight: 500;
-        color: var(--ink-muted);
-      }
-
-      /* Summary column */
+      /* Columna de resumen — un punto más grande y en negrita */
       .summary-column {
         position: relative;
       }
@@ -1001,15 +1006,16 @@
       .summary-lines {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 12px;
         padding-bottom: 16px;
         border-bottom: 1px solid var(--border);
       }
 
       .summary-empty {
         padding: 12px 0;
-        color: var(--ink-soft);
-        font-size: 0.92rem;
+        color: var(--ink-muted);
+        font-size: 1.04rem;
+        font-weight: 700;
       }
 
       .summary-row {
@@ -1017,35 +1023,46 @@
         align-items: baseline;
         justify-content: space-between;
         gap: 12px;
-        font-size: 0.94rem;
+        font-size: 1.06rem;
+        font-weight: 700;
       }
 
       .summary-row-label {
         color: var(--ink);
-        font-weight: 500;
+        font-weight: 700;
       }
 
       .summary-row-sub {
         display: block;
-        font-size: 0.8rem;
-        color: var(--ink-soft);
-        font-weight: 400;
+        font-size: 0.9rem;
+        color: var(--ink-muted);
+        font-weight: 700;
       }
 
       .summary-row-amount {
-        font-weight: 600;
+        font-size: 1.06rem;
+        font-weight: 700;
         color: var(--ink);
         white-space: nowrap;
         flex-shrink: 0;
       }
 
+      .summary-equiv {
+        font-size: 0.94rem;
+        font-weight: 700;
+        color: var(--accent-hover);
+        padding-top: 8px;
+        border-top: 1px dashed var(--border);
+      }
+
       .summary-details {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 9px;
         padding: 14px 0;
         border-bottom: 1px solid var(--border);
-        font-size: 0.88rem;
+        font-size: 1rem;
+        font-weight: 700;
       }
 
       .detail-line {
@@ -1055,20 +1072,20 @@
       }
 
       .detail-key {
-        color: var(--ink-soft);
+        color: var(--ink-muted);
+        font-weight: 700;
         flex-shrink: 0;
       }
 
       .detail-val {
         color: var(--ink);
-        font-weight: 600;
+        font-weight: 700;
         text-align: right;
         word-break: break-word;
       }
 
       .detail-val.muted {
         color: var(--ink-soft);
-        font-weight: 400;
       }
 
       .summary-total {
@@ -1080,14 +1097,14 @@
       }
 
       .total-label {
-        font-size: 1rem;
+        font-size: 1.15rem;
         font-weight: 700;
         color: var(--ink);
       }
 
       .total-amount {
         font-family: var(--font-display);
-        font-size: 1.9rem;
+        font-size: 2.05rem;
         font-weight: 700;
         letter-spacing: -0.02em;
         color: var(--ink);
@@ -1095,8 +1112,9 @@
       }
 
       .total-footnote {
-        font-size: 0.8rem;
-        color: var(--ink-soft);
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--ink-muted);
         margin: 0 0 16px;
         min-height: 1.2em;
       }
@@ -1109,7 +1127,8 @@
         border: 1px solid var(--danger-border);
         background-color: var(--danger-soft);
         color: var(--danger);
-        font-size: 0.86rem;
+        font-size: 0.92rem;
+        font-weight: 700;
       }
 
       .validation-box.is-visible {
@@ -1128,12 +1147,12 @@
 
       .btn-primary {
         width: 100%;
-        min-height: 52px;
+        min-height: 54px;
         padding: 12px 20px;
         border-radius: var(--radius-control);
         background-color: var(--whatsapp);
         color: #FFFFFF;
-        font-size: 1rem;
+        font-size: 1.04rem;
         font-weight: 700;
         display: inline-flex;
         align-items: center;
@@ -1162,6 +1181,14 @@
         flex-shrink: 0;
       }
 
+      .btn-primary-dark {
+        background-color: var(--ink);
+      }
+
+      .btn-primary-dark:hover:not(:disabled) {
+        background-color: #2E2A26;
+      }
+
       .btn-secondary {
         width: 100%;
         min-height: 46px;
@@ -1170,13 +1197,13 @@
         border: 1px solid var(--border-strong);
         background-color: var(--surface);
         color: var(--ink);
-        font-size: 0.92rem;
-        font-weight: 600;
+        font-size: 0.94rem;
+        font-weight: 700;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 8px;
-        transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+        transition: background-color 150ms var(--ease);
       }
 
       .btn-secondary:hover {
@@ -1186,11 +1213,12 @@
       .submit-caption {
         margin: 10px 0 0;
         text-align: center;
-        font-size: 0.8rem;
+        font-size: 0.86rem;
+        font-weight: 600;
         color: var(--ink-soft);
       }
 
-      /* Mobile compact sticky bar (stays <= 15% viewport height) */
+      /* Barra inferior compacta solo en celular */
       .mobile-bar {
         position: fixed;
         left: 0;
@@ -1230,15 +1258,16 @@
       }
 
       .mobile-bar-count {
-        font-size: 0.78rem;
-        color: var(--ink-soft);
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: var(--ink-muted);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
 
       .mobile-bar-total {
-        font-size: 1.15rem;
+        font-size: 1.22rem;
         font-weight: 700;
         color: var(--ink);
         white-space: nowrap;
@@ -1250,7 +1279,7 @@
         border-radius: var(--radius-sm);
         background-color: var(--whatsapp);
         color: #FFFFFF;
-        font-size: 0.92rem;
+        font-size: 0.96rem;
         font-weight: 700;
         white-space: nowrap;
         flex-shrink: 0;
@@ -1261,7 +1290,7 @@
         background-color: var(--whatsapp-hover);
       }
 
-      /* Confirmation modal */
+      /* Modal de confirmación */
       .modal-backdrop {
         position: fixed;
         inset: 0;
@@ -1288,7 +1317,7 @@
 
       .modal-panel {
         width: 100%;
-        max-width: 480px;
+        max-width: 500px;
         max-height: 92vh;
         overflow-y: auto;
         background-color: var(--surface);
@@ -1306,7 +1335,7 @@
 
       .modal-title {
         font-family: var(--font-display);
-        font-size: 1.45rem;
+        font-size: 1.5rem;
         font-weight: 700;
         margin: 0 0 6px;
         color: var(--ink);
@@ -1314,7 +1343,8 @@
 
       .modal-subtitle {
         margin: 0 0 14px;
-        font-size: 0.92rem;
+        font-size: 0.96rem;
+        font-weight: 600;
         color: var(--ink-muted);
       }
 
@@ -1322,8 +1352,8 @@
         margin: 0 0 14px;
         padding: 10px 12px;
         border-radius: var(--radius-sm);
-        font-size: 0.86rem;
-        font-weight: 500;
+        font-size: 0.92rem;
+        font-weight: 700;
         display: none;
       }
 
@@ -1341,18 +1371,20 @@
         color: var(--warning-ink);
       }
 
+      /* Vista previa del pedido más grande y en negrita */
       .modal-preview {
         background-color: var(--canvas);
         border: 1px solid var(--border);
         border-radius: var(--radius-control);
-        padding: 14px;
+        padding: 16px;
         margin: 0 0 18px;
-        font-size: 0.86rem;
-        line-height: 1.5;
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.55;
         white-space: pre-wrap;
         word-break: break-word;
         color: var(--ink);
-        max-height: 220px;
+        max-height: 280px;
         overflow-y: auto;
       }
 
@@ -1373,7 +1405,7 @@
         border-top: 1px solid var(--border);
         padding: 24px 0 96px;
         color: var(--ink-soft);
-        font-size: 0.84rem;
+        font-size: 0.86rem;
       }
 
       @media (min-width: 1024px) {
@@ -1410,8 +1442,8 @@
       .footer-owner-btn {
         min-height: 36px;
         padding: 4px 2px;
-        font-size: 0.84rem;
-        font-weight: 600;
+        font-size: 0.86rem;
+        font-weight: 700;
         color: var(--ink-muted);
         border-bottom: 1px solid var(--border-strong);
         transition: color 150ms var(--ease), border-color 150ms var(--ease);
@@ -1453,7 +1485,7 @@
 
       .owner-subtitle {
         margin: 0;
-        font-size: 0.9rem;
+        font-size: 0.92rem;
         color: var(--ink-muted);
       }
 
@@ -1471,14 +1503,14 @@
         border: 1px solid var(--border-strong);
         background-color: var(--surface);
         color: var(--ink);
-        font-size: 0.88rem;
-        font-weight: 600;
+        font-size: 0.9rem;
+        font-weight: 700;
         white-space: nowrap;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 6px;
-        transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+        transition: background-color 150ms var(--ease);
       }
 
       .btn-compact:hover:not(:disabled) {
@@ -1501,18 +1533,37 @@
         border-radius: var(--radius-sm);
         border: 1px solid var(--border);
         background-color: var(--canvas);
-        font-size: 0.84rem;
+        font-size: 0.86rem;
         line-height: 1.5;
         color: var(--ink-muted);
       }
 
-      .owner-login-note code {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 0.82rem;
-        color: var(--ink);
+      .owner-main-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        padding: 5px;
         background-color: var(--surface-subtle);
-        padding: 1px 5px;
-        border-radius: 5px;
+        border-radius: var(--radius-control);
+        margin-bottom: 20px;
+        max-width: 420px;
+      }
+
+      .owner-main-tab {
+        min-height: 46px;
+        padding: 8px 14px;
+        border-radius: 9px;
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        white-space: nowrap;
+        transition: background-color 150ms var(--ease), color 150ms var(--ease), box-shadow 150ms var(--ease);
+      }
+
+      .owner-main-tab.is-active {
+        background-color: var(--surface);
+        color: var(--ink);
+        box-shadow: 0 1px 3px rgba(28, 25, 23, 0.12);
       }
 
       .owner-kpis {
@@ -1541,14 +1592,14 @@
       }
 
       .owner-kpi-label {
-        font-size: 0.8rem;
-        font-weight: 500;
+        font-size: 0.84rem;
+        font-weight: 600;
         color: var(--ink-soft);
       }
 
       .owner-kpi-val {
         font-family: var(--font-display);
-        font-size: 1.6rem;
+        font-size: 1.65rem;
         font-weight: 700;
         line-height: 1.15;
         color: var(--ink);
@@ -1561,18 +1612,18 @@
         margin-bottom: 18px;
       }
 
+      .owner-controls-row {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
       @media (min-width: 768px) {
         .owner-controls-row {
           display: grid;
           grid-template-columns: 1fr 220px;
           gap: 12px;
         }
-      }
-
-      .owner-controls-row {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
       }
 
       .owner-tabs {
@@ -1589,16 +1640,12 @@
         min-height: 44px;
         padding: 8px 14px;
         border-radius: 9px;
-        font-size: 0.88rem;
-        font-weight: 600;
+        font-size: 0.9rem;
+        font-weight: 700;
         color: var(--ink-muted);
         white-space: nowrap;
         flex-shrink: 0;
         transition: background-color 150ms var(--ease), color 150ms var(--ease), box-shadow 150ms var(--ease);
-      }
-
-      .owner-tab:hover {
-        color: var(--ink);
       }
 
       .owner-tab.is-active {
@@ -1612,8 +1659,8 @@
         margin-bottom: 14px;
         padding: 12px 14px;
         border-radius: var(--radius-sm);
-        font-size: 0.88rem;
-        font-weight: 600;
+        font-size: 0.92rem;
+        font-weight: 700;
       }
 
       .owner-feedback.is-ok {
@@ -1662,18 +1709,20 @@
         border-bottom: 1px solid var(--border);
       }
 
+      /* Contenido del pedido en panel dueño más grande y en negrita */
       .order-card-title {
         margin: 0;
-        font-size: 1.05rem;
+        font-size: 1.18rem;
         font-weight: 700;
         color: var(--ink);
         line-height: 1.25;
       }
 
       .order-card-meta {
-        margin: 3px 0 0;
-        font-size: 0.83rem;
-        color: var(--ink-soft);
+        margin: 4px 0 0;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--ink-muted);
       }
 
       .order-card-right {
@@ -1682,7 +1731,7 @@
       }
 
       .order-card-total {
-        font-size: 1.15rem;
+        font-size: 1.25rem;
         font-weight: 700;
         color: var(--ink);
         line-height: 1.2;
@@ -1691,40 +1740,28 @@
       .order-status-text {
         display: block;
         margin-top: 2px;
-        font-size: 0.8rem;
+        font-size: 0.92rem;
         font-weight: 700;
       }
 
-      .status-pendiente {
-        color: #7A4100;
-      }
-
-      .status-confirmado {
-        color: #1E40AF;
-      }
-
-      .status-en-camino {
-        color: #6B21A8;
-      }
-
-      .status-entregado {
-        color: #145334;
-      }
-
-      .status-cancelado {
-        color: #B42318;
-      }
+      .status-pendiente { color: #7A4100; }
+      .status-confirmado { color: #1E40AF; }
+      .status-en-camino { color: #6B21A8; }
+      .status-entregado { color: #145334; }
+      .status-cancelado { color: #B42318; }
 
       .order-card-details {
         display: flex;
         flex-direction: column;
-        gap: 4px;
-        font-size: 0.9rem;
+        gap: 6px;
+        font-size: 1.04rem;
+        font-weight: 700;
         color: var(--ink);
       }
 
       .order-card-details .muted {
         color: var(--ink-muted);
+        font-weight: 700;
       }
 
       .order-status-actions {
@@ -1740,14 +1777,14 @@
       }
 
       .status-action-btn {
-        min-height: 44px;
+        min-height: 46px;
         padding: 8px 10px;
         border-radius: var(--radius-sm);
         border: 1px solid var(--border-strong);
         background-color: var(--canvas);
         color: var(--ink);
-        font-size: 0.86rem;
-        font-weight: 600;
+        font-size: 0.92rem;
+        font-weight: 700;
         white-space: nowrap;
         transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
       }
@@ -1800,8 +1837,8 @@
         min-height: 40px;
         padding: 6px 8px;
         border-radius: 8px;
-        font-size: 0.84rem;
-        font-weight: 600;
+        font-size: 0.88rem;
+        font-weight: 700;
         color: var(--ink-muted);
         transition: background-color 140ms var(--ease), color 140ms var(--ease);
       }
@@ -1811,13 +1848,8 @@
         color: var(--ink);
       }
 
-      .order-link-btn.is-paid {
-        color: #145334;
-      }
-
-      .order-link-btn.is-danger {
-        color: var(--danger);
-      }
+      .order-link-btn.is-paid { color: #145334; }
+      .order-link-btn.is-danger { color: var(--danger); }
 
       .owner-empty {
         background-color: var(--surface);
@@ -1826,10 +1858,49 @@
         padding: 36px 20px;
         text-align: center;
         color: var(--ink-muted);
-        font-size: 0.94rem;
+        font-size: 0.98rem;
+        font-weight: 700;
       }
 
-      /* Spinner */
+      /* Panel de Configuración del dueño */
+      .config-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        max-width: 780px;
+      }
+
+      .price-inputs {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      @media (min-width: 520px) {
+        .price-inputs {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .config-flavors-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .config-flavor-row {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .config-flavor-row:first-child {
+        padding-top: 4px;
+      }
+
+      .config-flavor-row:last-child {
+        padding-bottom: 4px;
+        border-bottom: 0;
+      }
+
       .spinner {
         width: 18px;
         height: 18px;
@@ -1864,24 +1935,22 @@
         <a href="#inicio" class="brand">NORA EMPANADAS</a>
         <nav class="nav-links" aria-label="Secciones del pedido">
           <a href="#sabores">Sabores</a>
-          <a href="#fecha-horario">Fecha y horario</a>
+          <a href="#fecha-horario">Horario</a>
           <a href="#entrega">Entrega</a>
-          <a href="#resumen">Resumen</a>
+          <a href="#pago">Pago</a>
           <a href="#dueno" id="navOwnerLink">Dueño</a>
         </nav>
         <a href="#resumen" class="header-cta" id="headerCta">Ver pedido</a>
       </div>
     </header>
 
-    <div id="noticeStrip" class="notice-strip" role="region" aria-label="Días de atención">
+    <div id="noticeStrip" class="notice-strip" role="region" aria-label="Horario de atención">
       <div class="container notice-strip-inner">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-          <line x1="16" y1="2" x2="16" y2="6"></line>
-          <line x1="8" y1="2" x2="8" y2="6"></line>
-          <line x1="3" y1="10" x2="21" y2="10"></line>
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
         </svg>
-        <span>Pedidos para fines de semana, feriados y días previos al feriado</span>
+        <span id="noticeStripText">Pedidos para el día de hoy · Horario estimativo de 10 a 17 hs</span>
       </div>
     </div>
 
@@ -1891,18 +1960,18 @@
           <p class="hero-kicker">Empanadas caseras al horno</p>
           <h1 class="hero-title">Hacé tu pedido para compartir</h1>
           <p class="hero-subtitle">
-            Elegí la cantidad por unidad o por docena de pollo, carne y queso al horno.
-            Preparadas frescas para sábados, domingos, feriados nacionales y vísperas de feriado.
+            Pollo, carne, queso, mondongo, matambre y osobuco al horno.
+            Elegí por unidad o por docena y envianos tu pedido por WhatsApp.
           </p>
-          <div class="hero-meta tabular">
-            <span>Unidad <strong>$1.000</strong></span>
+          <div id="heroMeta" class="hero-meta tabular">
+            <span>Unidad <strong id="heroPrecioUni">$1.000</strong></span>
             <span class="sep" aria-hidden="true">·</span>
-            <span>Docena <strong>$12.000</strong></span>
+            <span>Docena <strong id="heroPrecioDoc">$12.000</strong></span>
             <span class="sep" aria-hidden="true">·</span>
-            <span>Horario habitual 9 a 18 hs</span>
+            <span>Horario estimativo 10 a 17 hs</span>
           </div>
         </div>
-        <div class="hero-media" data-img-container>
+        <div class="hero-media">
           <img
             src="./src/assets/images/hero_empanadas_horno_1798468345401.jpg"
             alt="Empanadas caseras doradas al horno de NORA EMPANADAS sobre tabla de madera"
@@ -1950,41 +2019,30 @@
           </div>
         </section>
 
-        <!-- 3. Fecha y horario -->
+        <!-- 3. Fecha de hoy y horario estimativo de 10 a 17 hs -->
         <section id="fecha-horario" class="section-card" aria-labelledby="title-fecha">
           <div class="section-head">
             <h2 id="title-fecha" class="section-title">3. Fecha y horario</h2>
-            <span class="section-hint">Finde, feriado y víspera</span>
+            <span class="section-hint">Estimativo 10 a 17 hs</span>
           </div>
 
           <div class="field-group">
-            <span class="field-label">Fecha de entrega o retiro</span>
-            <p class="field-sublabel">Elegí uno de los próximos días disponibles o seleccioná otra fecha abajo.</p>
-            <div id="quickDates" class="date-grid" role="group" aria-label="Próximas fechas disponibles"></div>
-
-            <div class="date-custom-row">
-              <label class="date-custom-label" for="fechaEntrega">O elegí otra fecha en el calendario</label>
-              <input
-                type="date"
-                id="fechaEntrega"
-                name="fechaEntrega"
-                class="input tabular"
-                aria-describedby="fechaNote errorFecha"
-              />
+            <div class="today-box">
+              <span class="today-box-label">Fecha del pedido</span>
+              <span id="todayDateDisplay" class="today-box-date tabular"></span>
             </div>
-            <p id="fechaNote" class="field-note"></p>
-            <p id="errorFecha" class="field-error" role="alert"></p>
           </div>
 
           <div class="field-group">
-            <span class="field-label">Horario habitual (de 9 a 18 hs)</span>
-            <div id="timeSlots" class="time-grid" role="group" aria-label="Horarios habituales de 9 a 18 horas"></div>
+            <span class="field-label">Horario estimativo (de 10 a 17 hs)</span>
+            <p class="field-sublabel">El horario es estimativo según salida del horno.</p>
+            <div id="timeSlots" class="time-grid" role="group" aria-label="Horarios estimativos de 10 a 17 horas"></div>
 
             <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border);">
               <label class="toggle-row" for="otroHorarioToggle">
                 <span class="toggle-copy">
                   <span class="toggle-title">Otro horario</span>
-                  <span class="toggle-desc">Si necesitás retirar o recibir fuera de 9 a 18 hs</span>
+                  <span class="toggle-desc">Si necesitás retirar o recibir fuera de 10 a 17 hs</span>
                 </span>
                 <span class="switch">
                   <input type="checkbox" id="otroHorarioToggle" />
@@ -1999,7 +2057,7 @@
                   id="otroHorarioTexto"
                   class="input"
                   maxlength="40"
-                  placeholder="Escribí la hora (ej: 20:30 o 8:15 hs)"
+                  placeholder="Escribí la hora (ej: 19:30 o 9:00 hs)"
                   aria-describedby="errorHorario"
                 />
                 <div class="callout" role="note">
@@ -2015,54 +2073,93 @@
           </div>
         </section>
 
-        <!-- 4. Envío -->
+        <!-- 4. Envío o retiro -->
         <section id="entrega" class="section-card" aria-labelledby="title-entrega">
           <div class="section-head">
             <h2 id="title-entrega" class="section-title">4. Envío o retiro</h2>
             <span id="entregaHint" class="section-hint">Retiro</span>
           </div>
 
-          <label class="toggle-row" for="envioToggle">
-            <span class="toggle-copy">
-              <span class="toggle-title">Quiero envío a domicilio</span>
-              <span class="toggle-desc" id="envioDesc">Desactivado: retirás tu pedido.</span>
-            </span>
-            <span class="switch">
-              <input type="checkbox" id="envioToggle" />
-              <span class="switch-track"><span class="switch-thumb"></span></span>
-            </span>
-          </label>
+          <div id="deliveryEnabledWrap">
+            <label class="toggle-row" for="envioToggle">
+              <span class="toggle-copy">
+                <span class="toggle-title">Quiero envío a domicilio</span>
+                <span class="toggle-desc" id="envioDesc">Desactivado: retirás tu pedido.</span>
+              </span>
+              <span class="switch">
+                <input type="checkbox" id="envioToggle" />
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+              </span>
+            </label>
 
-          <div id="envioPanel" class="reveal-panel">
-            <div class="field-group" style="margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--border);">
-              <label class="field-label" for="direccion">Dirección de entrega</label>
-              <input
-                type="text"
-                id="direccion"
-                name="direccion"
-                class="input"
-                maxlength="200"
-                autocomplete="street-address"
-                placeholder="Calle, número, piso/depto o barrio"
-                aria-describedby="errorDireccion"
-              />
-              <p id="errorDireccion" class="field-error" role="alert"></p>
-              <div class="callout" role="note">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="12" y1="8" x2="12" y2="12"></line>
-                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                </svg>
-                <span>El envío se paga en destino</span>
+            <div id="envioPanel" class="reveal-panel">
+              <div class="field-group" style="margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--border);">
+                <label class="field-label" for="direccion">Dirección de entrega</label>
+                <input
+                  type="text"
+                  id="direccion"
+                  name="direccion"
+                  class="input"
+                  maxlength="200"
+                  autocomplete="street-address"
+                  placeholder="Calle, número, piso/depto o barrio"
+                  aria-describedby="errorDireccion"
+                />
+                <p id="errorDireccion" class="field-error" role="alert"></p>
+                <div class="callout" role="note">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                  <span>El envío se paga en destino</span>
+                </div>
               </div>
+            </div>
+          </div>
+
+          <div id="deliveryDisabledWrap" class="delivery-disabled-note" hidden>
+            Por hoy solo retiro en el local (envío a domicilio desactivado).
+          </div>
+        </section>
+
+        <!-- 5. Forma de pago -->
+        <section id="pago" class="section-card" aria-labelledby="title-pago">
+          <div class="section-head">
+            <h2 id="title-pago" class="section-title">5. Forma de pago</h2>
+            <span id="pagoHint" class="section-hint">Efectivo</span>
+          </div>
+
+          <div class="segmented" role="radiogroup" aria-label="Elegí la forma de pago">
+            <div class="segmented-option">
+              <input type="radio" id="pagoEfectivo" name="formaPago" value="Efectivo" checked />
+              <label class="segmented-label" for="pagoEfectivo">Efectivo</label>
+            </div>
+            <div class="segmented-option">
+              <input type="radio" id="pagoTransferencia" name="formaPago" value="Transferencia" />
+              <label class="segmented-label" for="pagoTransferencia">Transferencia</label>
+            </div>
+          </div>
+
+          <div id="transferBox" class="transfer-box" role="region" aria-label="Datos para transferir">
+            <div class="transfer-row">
+              <div>
+                <div class="transfer-label">Alias de cobro</div>
+                <div id="transferAliasText" class="transfer-value">ncruz294.ppay</div>
+              </div>
+              <button type="button" id="copyAliasBtn" class="btn-copy-alias">Copiar alias</button>
+            </div>
+            <div>
+              <div class="transfer-label">A nombre de</div>
+              <div id="transferTitularText" class="transfer-value">Nora Isabel Cruz</div>
             </div>
           </div>
         </section>
 
-        <!-- 5. Tus datos -->
+        <!-- 6. Tus datos -->
         <section id="datos" class="section-card" aria-labelledby="title-datos">
           <div class="section-head">
-            <h2 id="title-datos" class="section-title">5. Tus datos</h2>
+            <h2 id="title-datos" class="section-title">6. Tus datos</h2>
             <span class="section-hint">Para identificar el pedido</span>
           </div>
 
@@ -2094,7 +2191,7 @@
         </section>
       </form>
 
-      <!-- Resumen sticky en desktop, al final en mobile -->
+      <!-- Resumen del pedido (tamaño mayor y en negrita) -->
       <aside id="resumen" class="summary-column" aria-labelledby="title-resumen">
         <div class="section-card">
           <div class="section-head">
@@ -2113,7 +2210,7 @@
             </div>
             <div class="detail-line">
               <span class="detail-key">Fecha</span>
-              <span id="sumFecha" class="detail-val muted">Sin elegir</span>
+              <span id="sumFecha" class="detail-val tabular"></span>
             </div>
             <div class="detail-line">
               <span class="detail-key">Horario</span>
@@ -2126,6 +2223,14 @@
             <div id="sumDirRow" class="detail-line" hidden>
               <span class="detail-key">Dirección</span>
               <span id="sumDireccion" class="detail-val muted">Falta completar</span>
+            </div>
+            <div class="detail-line">
+              <span class="detail-key">Pago</span>
+              <span id="sumPago" class="detail-val">Efectivo</span>
+            </div>
+            <div id="sumAliasRow" class="detail-line" hidden>
+              <span class="detail-key">Alias</span>
+              <span id="sumAlias" class="detail-val"></span>
             </div>
             <div id="sumClienteRow" class="detail-line" hidden>
               <span class="detail-key">Cliente</span>
@@ -2164,11 +2269,11 @@
       <button type="button" id="mobileBarBtn" class="mobile-bar-btn">Enviar pedido</button>
     </div>
 
-    <!-- Confirmación antes / después de abrir WhatsApp -->
+    <!-- Modal de confirmación -->
     <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-panel">
         <h2 id="modalTitle" class="modal-title">¡Tu pedido está listo!</h2>
-        <p id="modalSubtitle" class="modal-subtitle">Tocá el botón para abrir WhatsApp y enviarlo a NORA EMPANADAS.</p>
+        <p class="modal-subtitle">Tocá el botón para abrir WhatsApp y enviarlo a NORA EMPANADAS.</p>
         <div id="modalSheetStatus" class="modal-sheet-status" role="status"></div>
         <div id="modalPreview" class="modal-preview"></div>
         <div class="modal-actions">
@@ -2187,21 +2292,21 @@
       </div>
     </div>
 
-    <!-- Panel de dueño para ver y actualizar estado de pedidos -->
+    <!-- Panel de dueño: Pedidos + Configuración -->
     <section id="ownerView" class="container owner-view" aria-labelledby="ownerTitle" hidden>
       <div class="owner-topbar">
         <div class="owner-heading">
-          <h1 id="ownerTitle" class="owner-title">Panel de pedidos</h1>
-          <p class="owner-subtitle">Consultá los pedidos y marcá Confirmado, En camino o Entregado.</p>
+          <h1 id="ownerTitle" class="owner-title">Panel de dueño</h1>
+          <p class="owner-subtitle">Pedidos, precios, sabores, envío y datos de transferencia.</p>
         </div>
         <div class="owner-top-actions">
-          <button type="button" id="ownerRefreshBtn" class="btn-compact" hidden>Actualizar</button>
+          <button type="button" id="ownerRefreshBtn" class="btn-compact" hidden>Actualizar pedidos</button>
           <button type="button" id="ownerLogoutBtn" class="btn-compact" hidden>Cerrar sesión</button>
           <button type="button" id="ownerBackBtn" class="btn-compact">← Volver</button>
         </div>
       </div>
 
-      <!-- Ingreso con clave -->
+      <!-- Ingreso -->
       <div id="ownerLoginBox" class="section-card owner-login-card">
         <div class="section-head">
           <h2 class="section-title">Acceso para dueño</h2>
@@ -2219,69 +2324,134 @@
             <p id="ownerLoginError" class="field-error" role="alert"></p>
           </div>
           <div style="margin-top: 14px;">
-            <button type="submit" id="ownerLoginBtn" class="btn-primary">Ingresar al panel</button>
+            <button type="submit" id="ownerLoginBtn" class="btn-primary btn-primary-dark">Ingresar al panel</button>
           </div>
         </form>
         <div id="ownerSetupNote" class="owner-login-note" hidden>
-          Para ver y actualizar pedidos desde acá, primero conectá la planilla de Google Sheets: pegá la URL publicada de
-          <code>Code.gs</code> en <code>CONFIG.APPS_SCRIPT_URL</code> dentro de <code>index.html</code> y ejecutá
-          <code>configurarClaveDueno("tu-clave")</code> una vez en Google Apps Script.
+          Configurá <code>CONFIG.APPS_SCRIPT_URL</code> en <code>index.html</code> y ejecutá
+          <code>guardarMiClaveDesdeAca</code> en Apps Script.
         </div>
       </div>
 
-      <!-- Listado de pedidos autenticado -->
+      <!-- Dashboard autenticado -->
       <div id="ownerDashboard" hidden>
-        <div id="ownerKpis" class="owner-kpis tabular" aria-label="Resumen de estados">
-          <div class="owner-kpi">
-            <span class="owner-kpi-label">Pendientes</span>
-            <span id="kpiPendientes" class="owner-kpi-val">0</span>
-          </div>
-          <div class="owner-kpi">
-            <span class="owner-kpi-label">Confirmados</span>
-            <span id="kpiConfirmados" class="owner-kpi-val">0</span>
-          </div>
-          <div class="owner-kpi">
-            <span class="owner-kpi-label">En camino</span>
-            <span id="kpiEnCamino" class="owner-kpi-val">0</span>
-          </div>
-          <div class="owner-kpi">
-            <span class="owner-kpi-label">Entregados</span>
-            <span id="kpiEntregados" class="owner-kpi-val">0</span>
-          </div>
-        </div>
-
-        <div class="owner-controls">
-          <div id="ownerTabs" class="owner-tabs" role="tablist" aria-label="Filtrar pedidos por estado">
-            <button type="button" class="owner-tab is-active" data-filter="Todos" role="tab" aria-selected="true">Todos</button>
-            <button type="button" class="owner-tab" data-filter="Pendiente" role="tab" aria-selected="false">Pendiente</button>
-            <button type="button" class="owner-tab" data-filter="Confirmado" role="tab" aria-selected="false">Confirmado</button>
-            <button type="button" class="owner-tab" data-filter="En camino" role="tab" aria-selected="false">En camino</button>
-            <button type="button" class="owner-tab" data-filter="Entregado" role="tab" aria-selected="false">Entregado</button>
-            <button type="button" class="owner-tab" data-filter="Cancelado" role="tab" aria-selected="false">Cancelado</button>
-          </div>
-          <div class="owner-controls-row">
-            <label class="sr-only" for="ownerSearch">Buscar pedido o cliente</label>
-            <input
-              type="search"
-              id="ownerSearch"
-              class="input"
-              placeholder="Buscar por cliente o N.º de pedido..."
-            />
-            <label class="sr-only" for="ownerDateFilter">Filtrar por fecha de entrega</label>
-            <select id="ownerDateFilter" class="input">
-              <option value="">Todas las fechas</option>
-            </select>
-          </div>
+        <div class="owner-main-tabs" role="tablist" aria-label="Secciones del panel de dueño">
+          <button type="button" id="ownerSectionPedidosBtn" class="owner-main-tab is-active" role="tab" aria-selected="true">Pedidos</button>
+          <button type="button" id="ownerSectionConfigBtn" class="owner-main-tab" role="tab" aria-selected="false">Configuración</button>
         </div>
 
         <div id="ownerFeedback" class="owner-feedback" role="status" aria-live="polite"></div>
-        <div id="ownerOrdersList" class="owner-orders"></div>
+
+        <!-- Subvista: Pedidos -->
+        <div id="ownerOrdersPane">
+          <div class="owner-kpis tabular" aria-label="Resumen de estados">
+            <div class="owner-kpi">
+              <span class="owner-kpi-label">Pendientes</span>
+              <span id="kpiPendientes" class="owner-kpi-val">0</span>
+            </div>
+            <div class="owner-kpi">
+              <span class="owner-kpi-label">Confirmados</span>
+              <span id="kpiConfirmados" class="owner-kpi-val">0</span>
+            </div>
+            <div class="owner-kpi">
+              <span class="owner-kpi-label">En camino</span>
+              <span id="kpiEnCamino" class="owner-kpi-val">0</span>
+            </div>
+            <div class="owner-kpi">
+              <span class="owner-kpi-label">Entregados</span>
+              <span id="kpiEntregados" class="owner-kpi-val">0</span>
+            </div>
+          </div>
+
+          <div class="owner-controls">
+            <div id="ownerTabs" class="owner-tabs" role="tablist" aria-label="Filtrar pedidos por estado">
+              <button type="button" class="owner-tab is-active" data-filter="Todos" role="tab" aria-selected="true">Todos</button>
+              <button type="button" class="owner-tab" data-filter="Pendiente" role="tab" aria-selected="false">Pendiente</button>
+              <button type="button" class="owner-tab" data-filter="Confirmado" role="tab" aria-selected="false">Confirmado</button>
+              <button type="button" class="owner-tab" data-filter="En camino" role="tab" aria-selected="false">En camino</button>
+              <button type="button" class="owner-tab" data-filter="Entregado" role="tab" aria-selected="false">Entregado</button>
+              <button type="button" class="owner-tab" data-filter="Cancelado" role="tab" aria-selected="false">Cancelado</button>
+            </div>
+            <div class="owner-controls-row">
+              <label class="sr-only" for="ownerSearch">Buscar pedido o cliente</label>
+              <input type="search" id="ownerSearch" class="input" placeholder="Buscar por cliente o N.º de pedido..." />
+              <label class="sr-only" for="ownerDateFilter">Filtrar por fecha</label>
+              <select id="ownerDateFilter" class="input">
+                <option value="">Todas las fechas</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="ownerOrdersList" class="owner-orders"></div>
+        </div>
+
+        <!-- Subvista: Configuración editable -->
+        <div id="ownerConfigPane" hidden>
+          <form id="ownerConfigForm" class="config-grid" novalidate>
+            <div class="section-card">
+              <div class="section-head">
+                <h2 class="section-title">Precios</h2>
+                <span class="section-hint">Pesos argentinos</span>
+              </div>
+              <div class="price-inputs">
+                <div class="field-group">
+                  <label class="field-label" for="cfgPrecioUnidad">Precio por unidad ($)</label>
+                  <input type="number" id="cfgPrecioUnidad" class="input tabular" min="1" step="1" required />
+                </div>
+                <div class="field-group" style="margin-top: 0; padding-top: 0; border-top: 0;">
+                  <label class="field-label" for="cfgPrecioDocena">Precio por docena ($)</label>
+                  <input type="number" id="cfgPrecioDocena" class="input tabular" min="1" step="1" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="section-card">
+              <div class="section-head">
+                <h2 class="section-title">Envío a domicilio</h2>
+              </div>
+              <label class="toggle-row" for="cfgEnvioHabilitado">
+                <span class="toggle-copy">
+                  <span class="toggle-title">Activar envío a domicilio</span>
+                  <span class="toggle-desc">Si lo desactivás, los clientes solo pueden retirar en el local.</span>
+                </span>
+                <span class="switch">
+                  <input type="checkbox" id="cfgEnvioHabilitado" />
+                  <span class="switch-track"><span class="switch-thumb"></span></span>
+                </span>
+              </label>
+            </div>
+
+            <div class="section-card">
+              <div class="section-head">
+                <h2 class="section-title">Sabores disponibles</h2>
+                <span class="section-hint">Activar o desactivar</span>
+              </div>
+              <div id="cfgSaboresList" class="config-flavors-list"></div>
+            </div>
+
+            <div class="section-card">
+              <div class="section-head">
+                <h2 class="section-title">Datos de transferencia</h2>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cfgAlias">Alias de cobro</label>
+                <input type="text" id="cfgAlias" class="input" maxlength="80" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cfgTitular">Nombre del titular</label>
+                <input type="text" id="cfgTitular" class="input" maxlength="100" required />
+              </div>
+            </div>
+
+            <button type="submit" id="saveConfigBtn" class="btn-primary btn-primary-dark">Guardar configuración</button>
+          </form>
+        </div>
       </div>
     </section>
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span>NORA EMPANADAS · Fines de semana, feriados y vísperas</span>
+        <span>NORA EMPANADAS · Horario estimativo de 10 a 17 hs</span>
         <div class="footer-links">
           <a href="https://wa.me/5493884873713" target="_blank" rel="noopener noreferrer">WhatsApp: +54 9 388 487-3713</a>
           <button type="button" id="footerOwnerBtn" class="footer-owner-btn">Panel dueño</button>
@@ -2294,63 +2464,20 @@
         "use strict";
 
         /* =====================================================================
-         * CONFIGURACIÓN FÁCIL DE EDITAR
+         * CONFIGURACIÓN BASE (también editable desde el Panel dueño)
          * ===================================================================== */
         const CONFIG = {
           NOMBRE_NEGOCIO: "NORA EMPANADAS",
           WHATSAPP_NUMERO: "5493884873713",
           PRECIO_UNIDAD: 1000,
           PRECIO_DOCENA: 12000,
-          HORARIO_INICIO: 9,
-          HORARIO_FIN: 18,
+          HORARIO_INICIO: 10,
+          HORARIO_FIN: 17,
           MAX_UNIDADES_POR_SABOR: 300,
-
-          // Pegá acá la URL de tu aplicación web publicada en Google Apps Script
-          // (termina en /exec). Si queda vacía, el pedido igual se envía por WhatsApp.
+          ALIAS_TRANSFERENCIA: "ncruz294.ppay",
+          TITULAR_TRANSFERENCIA: "Nora Isabel Cruz",
           APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycby_-tyj32FbeW3K8G4_rjJbYFsTNZKVQq-UFzsbMlxNQ-2CNiJDQhTDgF96W1u1FjI/exec",
-          REQUEST_TIMEOUT_MS: 6000,
-
-          // Lista fácil de editar de feriados nacionales de Argentina (formato "AAAA-MM-DD": "Nombre")
-          FERIADOS_ARGENTINA: {
-            // 2026
-            "2026-01-01": "Año Nuevo",
-            "2026-02-16": "Carnaval",
-            "2026-02-17": "Carnaval",
-            "2026-03-24": "Día de la Memoria por la Verdad y la Justicia",
-            "2026-04-02": "Día de los Veteranos y Caídos en Malvinas",
-            "2026-04-03": "Viernes Santo",
-            "2026-05-01": "Día del Trabajador",
-            "2026-05-25": "Revolución de Mayo",
-            "2026-06-15": "Paso a la Inmortalidad del Gral. Güemes",
-            "2026-06-20": "Día de la Bandera",
-            "2026-07-09": "Día de la Independencia",
-            "2026-08-17": "Paso a la Inmortalidad del Gral. San Martín",
-            "2026-10-12": "Día del Respeto a la Diversidad Cultural",
-            "2026-11-23": "Día de la Soberanía Nacional",
-            "2026-12-08": "Inmaculada Concepción de María",
-            "2026-12-25": "Navidad",
-
-            // 2027
-            "2027-01-01": "Año Nuevo",
-            "2027-02-08": "Carnaval",
-            "2027-02-09": "Carnaval",
-            "2027-03-24": "Día de la Memoria por la Verdad y la Justicia",
-            "2027-03-26": "Viernes Santo",
-            "2027-04-02": "Día de los Veteranos y Caídos en Malvinas",
-            "2027-05-01": "Día del Trabajador",
-            "2027-05-25": "Revolución de Mayo",
-            "2027-06-17": "Paso a la Inmortalidad del Gral. Güemes",
-            "2027-06-20": "Día de la Bandera",
-            "2027-07-09": "Día de la Independencia",
-            "2027-08-16": "Paso a la Inmortalidad del Gral. San Martín",
-            "2027-10-11": "Día del Respeto a la Diversidad Cultural",
-            "2027-11-22": "Día de la Soberanía Nacional",
-            "2027-12-08": "Inmaculada Concepción de María",
-            "2027-12-25": "Navidad",
-
-            // 2028 (para detectar la víspera del 31/12/2027)
-            "2028-01-01": "Año Nuevo",
-          },
+          REQUEST_TIMEOUT_MS: 7000,
           ESTADOS_PEDIDO: ["Pendiente", "Confirmado", "En camino", "Entregado", "Cancelado"],
         };
 
@@ -2373,20 +2500,55 @@
             descripcion: "Al horno · Muzzarella fundida con toque de orégano",
             imagen: "./src/assets/images/empanada_queso_1798468349379.jpg",
           },
+          {
+            id: "mondongo",
+            nombre: "Mondongo",
+            descripcion: "Al horno · Tradicional guisado con garbanzos y morrón",
+            imagen: "./src/assets/images/empanada_mondongo_1798489215566.jpg",
+          },
+          {
+            id: "matambre",
+            nombre: "Matambre",
+            descripcion: "Al horno · Matambre desmechado con verduras suaves",
+            imagen: "./src/assets/images/empanada_matambre_1798489216131.jpg",
+          },
+          {
+            id: "osobuco",
+            nombre: "Osobuco",
+            descripcion: "Al horno · Braseado lento en su jugo con hierbas",
+            imagen: "./src/assets/images/empanada_osobuco_1798489218061.jpg",
+          },
         ];
 
         const DIAS_CORTOS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
-        const DIAS_LARGOS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
-        const MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
         /* =====================================================================
          * ESTADO
          * ===================================================================== */
+        const liveConfig = {
+          precioUnidad: CONFIG.PRECIO_UNIDAD,
+          precioDocena: CONFIG.PRECIO_DOCENA,
+          envioHabilitado: true,
+          aliasTransferencia: CONFIG.ALIAS_TRANSFERENCIA,
+          titularTransferencia: CONFIG.TITULAR_TRANSFERENCIA,
+          saboresActivos: {
+            pollo: true,
+            carne: true,
+            queso: true,
+            mondongo: true,
+            matambre: true,
+            osobuco: true,
+          },
+        };
+
         const state = {
           cantidades: {
             pollo: { unidades: 0, docenas: 0 },
             carne: { unidades: 0, docenas: 0 },
             queso: { unidades: 0, docenas: 0 },
+            mondongo: { unidades: 0, docenas: 0 },
+            matambre: { unidades: 0, docenas: 0 },
+            osobuco: { unidades: 0, docenas: 0 },
           },
           aji: "sin ají",
           fechaEntrega: "",
@@ -2395,30 +2557,54 @@
           otroHorarioTexto: "",
           envio: false,
           direccion: "",
+          formaPago: "Efectivo",
           cliente: "",
           observaciones: "",
           enviando: false,
           ultimoMensajeWA: "",
         };
 
+        const ownerState = {
+          abierto: false,
+          seccion: "pedidos",
+          clave: "",
+          autenticado: false,
+          cargando: false,
+          guardandoConfig: false,
+          pedidos: [],
+          filtroEstado: "Todos",
+          filtroFecha: "",
+          busqueda: "",
+          actualizandoId: "",
+          confirmarCancelacionId: "",
+          configDisponible: true,
+        };
+
         /* =====================================================================
          * REFERENCIAS DEL DOM
          * ===================================================================== */
         const el = {
+          heroPrecioUni: document.getElementById("heroPrecioUni"),
+          heroPrecioDoc: document.getElementById("heroPrecioDoc"),
           flavorList: document.getElementById("flavorList"),
           clearItemsBtn: document.getElementById("clearItemsBtn"),
-          quickDates: document.getElementById("quickDates"),
-          fechaEntrega: document.getElementById("fechaEntrega"),
-          fechaNote: document.getElementById("fechaNote"),
+          todayDateDisplay: document.getElementById("todayDateDisplay"),
           timeSlots: document.getElementById("timeSlots"),
           otroHorarioToggle: document.getElementById("otroHorarioToggle"),
           otroHorarioPanel: document.getElementById("otroHorarioPanel"),
           otroHorarioTexto: document.getElementById("otroHorarioTexto"),
+          deliveryEnabledWrap: document.getElementById("deliveryEnabledWrap"),
+          deliveryDisabledWrap: document.getElementById("deliveryDisabledWrap"),
           envioToggle: document.getElementById("envioToggle"),
           envioDesc: document.getElementById("envioDesc"),
           envioPanel: document.getElementById("envioPanel"),
           entregaHint: document.getElementById("entregaHint"),
           direccion: document.getElementById("direccion"),
+          pagoHint: document.getElementById("pagoHint"),
+          transferBox: document.getElementById("transferBox"),
+          transferAliasText: document.getElementById("transferAliasText"),
+          transferTitularText: document.getElementById("transferTitularText"),
+          copyAliasBtn: document.getElementById("copyAliasBtn"),
           clienteNombre: document.getElementById("clienteNombre"),
           observaciones: document.getElementById("observaciones"),
           summaryItems: document.getElementById("summaryItems"),
@@ -2429,6 +2615,9 @@
           sumEntrega: document.getElementById("sumEntrega"),
           sumDirRow: document.getElementById("sumDirRow"),
           sumDireccion: document.getElementById("sumDireccion"),
+          sumPago: document.getElementById("sumPago"),
+          sumAliasRow: document.getElementById("sumAliasRow"),
+          sumAlias: document.getElementById("sumAlias"),
           sumClienteRow: document.getElementById("sumClienteRow"),
           sumCliente: document.getElementById("sumCliente"),
           totalAmount: document.getElementById("totalAmount"),
@@ -2466,6 +2655,10 @@
           ownerLoginBtn: document.getElementById("ownerLoginBtn"),
           ownerSetupNote: document.getElementById("ownerSetupNote"),
           ownerDashboard: document.getElementById("ownerDashboard"),
+          ownerSectionPedidosBtn: document.getElementById("ownerSectionPedidosBtn"),
+          ownerSectionConfigBtn: document.getElementById("ownerSectionConfigBtn"),
+          ownerOrdersPane: document.getElementById("ownerOrdersPane"),
+          ownerConfigPane: document.getElementById("ownerConfigPane"),
           kpiPendientes: document.getElementById("kpiPendientes"),
           kpiConfirmados: document.getElementById("kpiConfirmados"),
           kpiEnCamino: document.getElementById("kpiEnCamino"),
@@ -2475,31 +2668,24 @@
           ownerDateFilter: document.getElementById("ownerDateFilter"),
           ownerFeedback: document.getElementById("ownerFeedback"),
           ownerOrdersList: document.getElementById("ownerOrdersList"),
+          ownerConfigForm: document.getElementById("ownerConfigForm"),
+          cfgPrecioUnidad: document.getElementById("cfgPrecioUnidad"),
+          cfgPrecioDocena: document.getElementById("cfgPrecioDocena"),
+          cfgEnvioHabilitado: document.getElementById("cfgEnvioHabilitado"),
+          cfgSaboresList: document.getElementById("cfgSaboresList"),
+          cfgAlias: document.getElementById("cfgAlias"),
+          cfgTitular: document.getElementById("cfgTitular"),
+          saveConfigBtn: document.getElementById("saveConfigBtn"),
           errors: {
             productos: document.getElementById("errorProductos"),
-            fecha: document.getElementById("errorFecha"),
             horario: document.getElementById("errorHorario"),
             direccion: document.getElementById("errorDireccion"),
             nombre: document.getElementById("errorNombre"),
           },
         };
 
-        // Estado del panel de dueño (la clave vive solo en memoria de esta sesión)
-        const ownerState = {
-          abierto: false,
-          clave: "",
-          autenticado: false,
-          cargando: false,
-          pedidos: [],
-          filtroEstado: "Todos",
-          filtroFecha: "",
-          busqueda: "",
-          actualizandoId: "",
-          confirmarCancelacionId: "",
-        };
-
         /* =====================================================================
-         * UTILIDADES DE FECHA Y FORMATO
+         * UTILIDADES
          * ===================================================================== */
         function pad2(n) {
           return String(n).padStart(2, "0");
@@ -2512,97 +2698,23 @@
         function parseISO(iso) {
           if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
           const [y, m, d] = iso.split("-").map(Number);
-          const dt = new Date(y, m - 1, d);
+          const dt = new Date(y, m - 1, d, 12, 0, 0);
           if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) {
             return null;
           }
           return dt;
         }
 
-        function nombreFeriado(iso) {
-          return Object.prototype.hasOwnProperty.call(CONFIG.FERIADOS_ARGENTINA, iso)
-            ? CONFIG.FERIADOS_ARGENTINA[iso]
-            : "";
-        }
-
-        function nombreFeriadoManana(iso) {
+        function formatearFechaCompleta(iso) {
           const dt = parseISO(iso);
-          if (!dt) return "";
-          const manana = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + 1, 12, 0, 0);
-          return nombreFeriado(fechaLocalISO(manana));
-        }
-
-        function validarFechaISO(iso) {
-          if (!iso) {
-            return { valida: false, motivo: "Elegí la fecha de entrega o retiro." };
-          }
-          const dt = parseISO(iso);
-          if (!dt) {
-            return { valida: false, motivo: "La fecha ingresada no es válida." };
-          }
-          const hoy = fechaLocalISO();
-          if (iso < hoy) {
-            return { valida: false, motivo: "No se permiten fechas pasadas." };
-          }
-          const diaSemana = dt.getDay();
-          const feriado = nombreFeriado(iso);
-          const visperaDe = nombreFeriadoManana(iso);
-          if (diaSemana === 0 || diaSemana === 6 || feriado || visperaDe) {
-            return { valida: true, fecha: dt, feriado, visperaDe };
-          }
-          const nombreDia = DIAS_LARGOS[diaSemana];
-          const fechaCorta = `${pad2(dt.getDate())}/${pad2(dt.getMonth() + 1)}`;
-          return {
-            valida: false,
-            motivo: `El ${nombreDia} ${fechaCorta} no está disponible. Elegí un sábado, domingo, feriado nacional o día previo al feriado.`,
-          };
+          if (!dt) return iso || "";
+          return `${DIAS_CORTOS[dt.getDay()]} ${pad2(dt.getDate())}/${pad2(dt.getMonth() + 1)}/${dt.getFullYear()}`;
         }
 
         function formatearFechaCorta(iso) {
           const dt = parseISO(iso);
-          if (!dt) return "";
-          return `${DIAS_CORTOS[dt.getDay()]} ${dt.getDate()} ${MESES_CORTOS[dt.getMonth()]}`;
-        }
-
-        function formatearFechaCompleta(iso) {
-          const dt = parseISO(iso);
-          if (!dt) return "";
-          const base = `${DIAS_CORTOS[dt.getDay()]} ${pad2(dt.getDate())}/${pad2(dt.getMonth() + 1)}/${dt.getFullYear()}`;
-          const feriado = nombreFeriado(iso);
-          if (feriado) return `${base} (${feriado})`;
-          const visperaDe = nombreFeriadoManana(iso);
-          if (visperaDe) return `${base} (víspera de ${visperaDe})`;
-          return base;
-        }
-
-        function proximasFechasValidas(cantidad = 6) {
-          const resultado = [];
-          const cursor = new Date();
-          cursor.setHours(0, 0, 0, 0);
-          let intentos = 0;
-          while (resultado.length < cantidad && intentos < 120) {
-            const iso = fechaLocalISO(cursor);
-            const dia = cursor.getDay();
-            const feriado = nombreFeriado(iso);
-            const visperaDe = nombreFeriadoManana(iso);
-            if (dia === 0 || dia === 6 || feriado || visperaDe) {
-              let subtitulo = dia === 6 ? "Sábado" : "Domingo";
-              if (feriado) {
-                subtitulo = `Feriado · ${feriado}`;
-              } else if (visperaDe) {
-                subtitulo = `Víspera · ${visperaDe}`;
-              }
-              resultado.push({
-                iso,
-                titulo: formatearFechaCorta(iso),
-                subtitulo,
-                destacado: Boolean(feriado || visperaDe),
-              });
-            }
-            cursor.setDate(cursor.getDate() + 1);
-            intentos++;
-          }
-          return resultado;
+          if (!dt) return iso || "";
+          return `${DIAS_CORTOS[dt.getDay()]} ${pad2(dt.getDate())}/${pad2(dt.getMonth() + 1)}`;
         }
 
         function formatearPesos(valor) {
@@ -2614,33 +2726,36 @@
           const doc = Math.floor(unidades / 12);
           const rest = unidades % 12;
           const partes = [];
-          if (doc > 0) {
-            partes.push(doc === 1 ? "1 docena" : `${doc} docenas`);
-          }
-          if (rest > 0) {
-            partes.push(rest === 1 ? "1 unidad" : `${rest} unidades`);
-          }
+          if (doc > 0) partes.push(doc === 1 ? "1 docena" : `${doc} docenas`);
+          if (rest > 0) partes.push(rest === 1 ? "1 unidad" : `${rest} unidades`);
           return partes.join(" y ");
         }
 
         function calcularPrecioPorUnidades(unidades) {
           const doc = Math.floor(unidades / 12);
           const rest = unidades % 12;
-          return doc * CONFIG.PRECIO_DOCENA + rest * CONFIG.PRECIO_UNIDAD;
+          return doc * liveConfig.precioDocena + rest * liveConfig.precioUnidad;
         }
 
         function unidadesPorSabor(id) {
+          if (!liveConfig.saboresActivos[id]) return 0;
           const c = state.cantidades[id];
           return c.docenas * 12 + c.unidades;
         }
 
         function calcularTotales() {
-          const pollo = unidadesPorSabor("pollo");
-          const carne = unidadesPorSabor("carne");
-          const queso = unidadesPorSabor("queso");
-          const totalUnidades = pollo + carne + queso;
-          const totalPrecio = calcularPrecioPorUnidades(totalUnidades);
-          return { pollo, carne, queso, totalUnidades, totalPrecio };
+          const porSabor = {};
+          let totalUnidades = 0;
+          SABORES.forEach((s) => {
+            const u = unidadesPorSabor(s.id);
+            porSabor[s.id] = u;
+            totalUnidades += u;
+          });
+          return {
+            porSabor,
+            totalUnidades,
+            totalPrecio: calcularPrecioPorUnidades(totalUnidades),
+          };
         }
 
         function generarCodigoLocal() {
@@ -2666,18 +2781,116 @@
           return svg;
         }
 
+        async function copiarTexto(texto) {
+          try {
+            await navigator.clipboard.writeText(texto);
+            return true;
+          } catch {
+            const tmp = document.createElement("textarea");
+            tmp.value = texto;
+            tmp.style.position = "fixed";
+            tmp.style.opacity = "0";
+            document.body.appendChild(tmp);
+            tmp.select();
+            let ok = false;
+            try {
+              ok = document.execCommand("copy");
+            } catch {
+              ok = false;
+            }
+            tmp.remove();
+            return ok;
+          }
+        }
+
         /* =====================================================================
-         * RENDER INICIAL DE COMPONENTES DINÁMICOS
+         * APLICAR CONFIGURACIÓN PÚBLICA (DESDE GOOGLE SHEETS)
+         * ===================================================================== */
+        function aplicarConfig(nueva) {
+          if (!nueva || typeof nueva !== "object") return;
+
+          const pUni = Number(nueva.precioUnidad);
+          if (Number.isFinite(pUni) && pUni > 0) liveConfig.precioUnidad = Math.round(pUni);
+
+          const pDoc = Number(nueva.precioDocena);
+          if (Number.isFinite(pDoc) && pDoc > 0) liveConfig.precioDocena = Math.round(pDoc);
+
+          if (typeof nueva.envioHabilitado === "boolean") {
+            liveConfig.envioHabilitado = nueva.envioHabilitado;
+          }
+
+          if (typeof nueva.aliasTransferencia === "string" && nueva.aliasTransferencia.trim()) {
+            liveConfig.aliasTransferencia = nueva.aliasTransferencia.trim();
+          }
+
+          if (typeof nueva.titularTransferencia === "string" && nueva.titularTransferencia.trim()) {
+            liveConfig.titularTransferencia = nueva.titularTransferencia.trim();
+          }
+
+          if (nueva.saboresActivos && typeof nueva.saboresActivos === "object") {
+            SABORES.forEach((s) => {
+              if (typeof nueva.saboresActivos[s.id] === "boolean") {
+                liveConfig.saboresActivos[s.id] = nueva.saboresActivos[s.id];
+                if (!liveConfig.saboresActivos[s.id]) {
+                  state.cantidades[s.id] = { unidades: 0, docenas: 0 };
+                }
+              }
+            });
+          }
+
+          if (!liveConfig.envioHabilitado && state.envio) {
+            state.envio = false;
+            el.envioToggle.checked = false;
+            limpiarError("direccion");
+          }
+
+          el.heroPrecioUni.textContent = formatearPesos(liveConfig.precioUnidad);
+          el.heroPrecioDoc.textContent = formatearPesos(liveConfig.precioDocena);
+          el.transferAliasText.textContent = liveConfig.aliasTransferencia;
+          el.transferTitularText.textContent = liveConfig.titularTransferencia;
+
+          renderFlavors();
+          actualizarUI();
+        }
+
+        async function cargarConfigPublica() {
+          const url = (CONFIG.APPS_SCRIPT_URL || "").trim();
+          if (!url) return;
+          try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 5000);
+            const res = await fetch(url, { method: "GET", signal: controller.signal });
+            clearTimeout(timer);
+            const txt = await res.text();
+            const data = JSON.parse(txt);
+            if (data && data.ok && data.config) {
+              aplicarConfig(data.config);
+            }
+          } catch {
+            // Si no responde, mantiene valores por defecto locales
+          }
+        }
+
+        /* =====================================================================
+         * RENDER DE COMPONENTES
          * ===================================================================== */
         function renderFlavors() {
           el.flavorList.textContent = "";
+          const activos = SABORES.filter((s) => liveConfig.saboresActivos[s.id]);
 
-          SABORES.forEach((sabor) => {
+          if (activos.length === 0) {
+            const msg = document.createElement("div");
+            msg.className = "empty-flavors";
+            msg.textContent = "Por el momento no hay sabores activos para pedir.";
+            el.flavorList.appendChild(msg);
+            return;
+          }
+
+          activos.forEach((sabor) => {
             const item = document.createElement("div");
             item.className = "flavor-item";
             item.dataset.sabor = sabor.id;
 
-            // Foto con fallback resiliente
             const photoWrap = document.createElement("div");
             photoWrap.className = "flavor-photo";
             const img = document.createElement("img");
@@ -2696,7 +2909,6 @@
             fallback.appendChild(fbText);
             photoWrap.append(img, fallback);
 
-            // Contenido del sabor
             const body = document.createElement("div");
             body.className = "flavor-body";
 
@@ -2719,15 +2931,13 @@
 
             header.append(titleWrap, subtotalEl);
 
-            // Steppers: Unidades y Docenas
             const pair = document.createElement("div");
             pair.className = "stepper-pair";
-
             pair.appendChild(
-              crearStepper(sabor.id, "unidades", "Unidades", `${formatearPesos(CONFIG.PRECIO_UNIDAD)} c/u`, sabor.nombre)
+              crearStepper(sabor.id, "unidades", "Unidades", `${formatearPesos(liveConfig.precioUnidad)} c/u`, sabor.nombre)
             );
             pair.appendChild(
-              crearStepper(sabor.id, "docenas", "Docenas", `${formatearPesos(CONFIG.PRECIO_DOCENA)} c/u`, sabor.nombre)
+              crearStepper(sabor.id, "docenas", "Docenas", `${formatearPesos(liveConfig.precioDocena)} c/u`, sabor.nombre)
             );
 
             const unitSummary = document.createElement("div");
@@ -2784,36 +2994,6 @@
           return group;
         }
 
-        function renderQuickDates() {
-          el.fechaEntrega.min = fechaLocalISO();
-          const proximas = proximasFechasValidas(6);
-          el.quickDates.textContent = "";
-
-          proximas.forEach((f) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "choice-btn";
-            btn.dataset.iso = f.iso;
-
-            const main = document.createElement("span");
-            main.className = "choice-btn-main tabular";
-            main.textContent = f.titulo;
-
-            const sub = document.createElement("span");
-            sub.className = "choice-btn-sub";
-            sub.textContent = f.subtitulo;
-
-            btn.append(main, sub);
-            btn.addEventListener("click", () => {
-              state.fechaEntrega = f.iso;
-              el.fechaEntrega.value = f.iso;
-              limpiarError("fecha");
-              actualizarUI();
-            });
-            el.quickDates.appendChild(btn);
-          });
-        }
-
         function renderTimeSlots() {
           el.timeSlots.textContent = "";
           for (let h = CONFIG.HORARIO_INICIO; h <= CONFIG.HORARIO_FIN; h++) {
@@ -2823,7 +3003,7 @@
             btn.className = "time-btn tabular";
             btn.dataset.hora = horaStr;
             btn.textContent = `${h} hs`;
-            btn.setAttribute("aria-label", `${horaStr} horas`);
+            btn.setAttribute("aria-label", `${horaStr} horas estimativo`);
             btn.addEventListener("click", () => {
               if (state.otroHorario) {
                 state.otroHorario = false;
@@ -2837,19 +3017,61 @@
           }
         }
 
+        function renderConfigFlavorsForm() {
+          el.cfgSaboresList.textContent = "";
+          SABORES.forEach((sabor) => {
+            const row = document.createElement("div");
+            row.className = "config-flavor-row";
+
+            const label = document.createElement("label");
+            label.className = "toggle-row";
+            label.setAttribute("for", `cfg-sabor-${sabor.id}`);
+
+            const copy = document.createElement("span");
+            copy.className = "toggle-copy";
+            const title = document.createElement("span");
+            title.className = "toggle-title";
+            title.textContent = sabor.nombre;
+            const desc = document.createElement("span");
+            desc.className = "toggle-desc";
+            desc.id = `cfg-sabor-desc-${sabor.id}`;
+            desc.textContent = liveConfig.saboresActivos[sabor.id] ? "Activo (visible para pedidos)" : "Desactivado (oculto)";
+            copy.append(title, desc);
+
+            const sw = document.createElement("span");
+            sw.className = "switch";
+            const input = document.createElement("input");
+            input.type = "checkbox";
+            input.id = `cfg-sabor-${sabor.id}`;
+            input.checked = Boolean(liveConfig.saboresActivos[sabor.id]);
+            input.addEventListener("change", () => {
+              desc.textContent = input.checked ? "Activo (visible para pedidos)" : "Desactivado (oculto)";
+            });
+
+            const track = document.createElement("span");
+            track.className = "switch-track";
+            const thumb = document.createElement("span");
+            thumb.className = "switch-thumb";
+            track.appendChild(thumb);
+
+            sw.append(input, track);
+            label.append(copy, sw);
+            row.appendChild(label);
+            el.cfgSaboresList.appendChild(row);
+          });
+        }
+
         /* =====================================================================
          * ACCIONES Y VALIDACIÓN
          * ===================================================================== */
         function ajustarCantidad(saborId, tipo, delta) {
+          if (!liveConfig.saboresActivos[saborId]) return;
           const c = state.cantidades[saborId];
           const nuevoValor = c[tipo] + delta;
           if (nuevoValor < 0) return;
-
-          const unidadesProyectadas =
+          const proyectadas =
             tipo === "docenas" ? nuevoValor * 12 + c.unidades : c.docenas * 12 + nuevoValor;
-
-          if (unidadesProyectadas > CONFIG.MAX_UNIDADES_POR_SABOR) return;
-
+          if (proyectadas > CONFIG.MAX_UNIDADES_POR_SABOR) return;
           c[tipo] = nuevoValor;
           limpiarError("productos");
           actualizarUI();
@@ -2858,24 +3080,24 @@
         function mostrarError(clave, mensaje) {
           const target = el.errors[clave];
           if (!target) return;
-          if (mensaje) {
-            target.textContent = mensaje;
-            target.classList.add("is-visible");
-          } else {
-            target.textContent = "";
-            target.classList.remove("is-visible");
-          }
+          target.textContent = mensaje || "";
+          target.classList.toggle("is-visible", Boolean(mensaje));
         }
 
         function limpiarError(clave) {
           mostrarError(clave, "");
-          if (clave === "fecha") el.fechaEntrega.classList.remove("is-invalid");
           if (clave === "horario") el.otroHorarioTexto.classList.remove("is-invalid");
           if (clave === "direccion") el.direccion.classList.remove("is-invalid");
           if (clave === "nombre") el.clienteNombre.classList.remove("is-invalid");
-          if (el.validationBox.classList.contains("is-visible")) {
-            el.validationBox.classList.remove("is-visible");
+          el.validationBox.classList.remove("is-visible");
+        }
+
+        function obtenerTextoHorario() {
+          if (state.otroHorario) {
+            const h = state.otroHorarioTexto.trim();
+            return h ? `${h} (sujeto a confirmación)` : "Otro horario (sujeto a confirmación)";
           }
+          return state.horarioHabitual ? `${state.horarioHabitual} hs (estimativo)` : "";
         }
 
         function validarPedidoCompleto() {
@@ -2887,16 +3109,6 @@
               clave: "productos",
               mensaje: "Agregá al menos 1 empanada.",
               scrollEl: document.getElementById("sabores"),
-            });
-          }
-
-          const checkFecha = validarFechaISO(state.fechaEntrega);
-          if (!checkFecha.valida) {
-            errores.push({
-              clave: "fecha",
-              mensaje: checkFecha.motivo,
-              inputEl: el.fechaEntrega,
-              scrollEl: document.getElementById("fecha-horario"),
             });
           }
 
@@ -2912,12 +3124,12 @@
           } else if (!state.horarioHabitual) {
             errores.push({
               clave: "horario",
-              mensaje: "Elegí un horario entre 9 y 18 hs (o activá 'Otro horario').",
+              mensaje: "Elegí un horario estimativo entre 10 y 17 hs (o activá 'Otro horario').",
               scrollEl: el.timeSlots,
             });
           }
 
-          if (state.envio && !state.direccion.trim()) {
+          if (liveConfig.envioHabilitado && state.envio && !state.direccion.trim()) {
             errores.push({
               clave: "direccion",
               mensaje: "Completá la dirección para el envío.",
@@ -2938,27 +3150,28 @@
           return errores;
         }
 
-        function obtenerTextoHorario() {
-          if (state.otroHorario) {
-            const h = state.otroHorarioTexto.trim();
-            return h ? `${h} (sujeto a confirmación)` : "Otro horario (sujeto a confirmación)";
-          }
-          return state.horarioHabitual ? `${state.horarioHabitual} hs` : "";
-        }
-
         /* =====================================================================
          * ACTUALIZACIÓN EN VIVO DE LA INTERFAZ
          * ===================================================================== */
         function actualizarUI() {
+          // Fecha siempre al día actual
+          state.fechaEntrega = fechaLocalISO();
+          const fechaLabel = formatearFechaCompleta(state.fechaEntrega);
+          el.todayDateDisplay.textContent = fechaLabel;
+          el.sumFecha.textContent = fechaLabel;
+
           const totales = calcularTotales();
 
-          // Actualizar steppers por sabor
+          // Actualizar steppers de sabores activos
           SABORES.forEach((sabor) => {
+            if (!liveConfig.saboresActivos[sabor.id]) return;
+            const valU = document.getElementById(`val-${sabor.id}-unidades`);
+            if (!valU) return;
             const c = state.cantidades[sabor.id];
             const totalU = unidadesPorSabor(sabor.id);
-            const subtotalSabor = totalU * CONFIG.PRECIO_UNIDAD;
+            const subtotalSabor = totalU * liveConfig.precioUnidad;
 
-            document.getElementById(`val-${sabor.id}-unidades`).textContent = String(c.unidades);
+            valU.textContent = String(c.unidades);
             document.getElementById(`val-${sabor.id}-docenas`).textContent = String(c.docenas);
             document.getElementById(`dec-${sabor.id}-unidades`).disabled = c.unidades === 0;
             document.getElementById(`dec-${sabor.id}-docenas`).disabled = c.docenas === 0;
@@ -2975,48 +3188,29 @@
 
           el.clearItemsBtn.hidden = totales.totalUnidades === 0;
 
-          // Fechas rápidas activas + nota de feriado
-          el.quickDates.querySelectorAll(".choice-btn").forEach((btn) => {
-            btn.classList.toggle("is-active", btn.dataset.iso === state.fechaEntrega);
-          });
-
-          if (state.fechaEntrega) {
-            const check = validarFechaISO(state.fechaEntrega);
-            if (check.valida) {
-              el.fechaEntrega.classList.remove("is-invalid");
-              if (check.feriado) {
-                el.fechaNote.textContent = `Feriado nacional: ${check.feriado}.`;
-                el.fechaNote.classList.add("is-holiday");
-              } else if (check.visperaDe) {
-                el.fechaNote.textContent = `Día previo al feriado: víspera de ${check.visperaDe}.`;
-                el.fechaNote.classList.add("is-holiday");
-              } else {
-                const dt = check.fecha;
-                el.fechaNote.textContent = `Fecha disponible: ${DIAS_LARGOS[dt.getDay()]} ${pad2(dt.getDate())}/${pad2(dt.getMonth() + 1)}.`;
-                el.fechaNote.classList.remove("is-holiday");
-              }
-            } else {
-              el.fechaNote.textContent = "";
-              el.fechaNote.classList.remove("is-holiday");
-            }
-          } else {
-            el.fechaNote.textContent = "";
-            el.fechaNote.classList.remove("is-holiday");
-          }
-
-          // Horario habitual / Otro horario
+          // Horarios
           el.timeSlots.style.opacity = state.otroHorario ? "0.45" : "1";
           el.timeSlots.querySelectorAll(".time-btn").forEach((btn) => {
             btn.classList.toggle("is-active", !state.otroHorario && btn.dataset.hora === state.horarioHabitual);
           });
           el.otroHorarioPanel.classList.toggle("is-open", state.otroHorario);
 
-          // Envío
-          el.envioPanel.classList.toggle("is-open", state.envio);
-          el.entregaHint.textContent = state.envio ? "Envío" : "Retiro";
-          el.envioDesc.textContent = state.envio
+          // Envío según config editable
+          el.deliveryEnabledWrap.hidden = !liveConfig.envioHabilitado;
+          el.deliveryDisabledWrap.hidden = liveConfig.envioHabilitado;
+          el.envioPanel.classList.toggle("is-open", liveConfig.envioHabilitado && state.envio);
+          const envioActivo = liveConfig.envioHabilitado && state.envio;
+          el.entregaHint.textContent = envioActivo ? "Envío" : "Retiro";
+          el.envioDesc.textContent = envioActivo
             ? "El envío se paga en destino (no se suma al total)."
             : "Desactivado: retirás tu pedido.";
+
+          // Forma de pago
+          const esTransf = state.formaPago === "Transferencia";
+          el.pagoHint.textContent = state.formaPago;
+          el.transferBox.classList.toggle("is-open", esTransf);
+          el.transferAliasText.textContent = liveConfig.aliasTransferencia;
+          el.transferTitularText.textContent = liveConfig.titularTransferencia;
 
           // Resumen de ítems
           el.summaryItems.textContent = "";
@@ -3030,7 +3224,7 @@
             el.summaryItems.appendChild(empty);
           } else {
             SABORES.forEach((sabor) => {
-              const u = unidadesPorSabor(sabor.id);
+              const u = totales.porSabor[sabor.id];
               if (u <= 0) return;
 
               const row = document.createElement("div");
@@ -3046,7 +3240,7 @@
 
               const amount = document.createElement("span");
               amount.className = "summary-row-amount tabular";
-              amount.textContent = formatearPesos(u * CONFIG.PRECIO_UNIDAD);
+              amount.textContent = formatearPesos(u * liveConfig.precioUnidad);
 
               row.append(label, amount);
               el.summaryItems.appendChild(row);
@@ -3054,27 +3248,13 @@
 
             if (totales.totalUnidades >= 12) {
               const equiv = document.createElement("div");
-              equiv.style.fontSize = "0.82rem";
-              equiv.style.color = "var(--ink-soft)";
-              equiv.style.paddingTop = "6px";
-              equiv.style.borderTop = "1px dashed var(--border)";
-              equiv.className = "tabular";
+              equiv.className = "summary-equiv tabular";
               equiv.textContent = `Total: ${formatearUnidadesYDocenas(totales.totalUnidades)}`;
               el.summaryItems.appendChild(equiv);
             }
           }
 
-          // Detalles del resumen
           el.sumAji.textContent = state.aji === "con ají" ? "Con ají" : "Sin ají";
-
-          const fechaCheck = validarFechaISO(state.fechaEntrega);
-          if (state.fechaEntrega && fechaCheck.valida) {
-            el.sumFecha.textContent = formatearFechaCompleta(state.fechaEntrega);
-            el.sumFecha.classList.remove("muted");
-          } else {
-            el.sumFecha.textContent = "Sin elegir";
-            el.sumFecha.classList.add("muted");
-          }
 
           const horarioTxt = obtenerTextoHorario();
           if (horarioTxt) {
@@ -3085,26 +3265,28 @@
             el.sumHorario.classList.add("muted");
           }
 
-          el.sumEntrega.textContent = state.envio ? "Envío a domicilio" : "Retiro";
-          el.sumDirRow.hidden = !state.envio;
-          if (state.envio) {
+          el.sumEntrega.textContent = envioActivo ? "Envío a domicilio" : "Retiro";
+          el.sumDirRow.hidden = !envioActivo;
+          if (envioActivo) {
             const dir = state.direccion.trim();
             el.sumDireccion.textContent = dir || "Falta completar";
             el.sumDireccion.classList.toggle("muted", !dir);
           }
 
+          el.sumPago.textContent = state.formaPago;
+          el.sumAliasRow.hidden = !esTransf;
+          el.sumAlias.textContent = liveConfig.aliasTransferencia;
+
           const nom = state.cliente.trim();
           el.sumClienteRow.hidden = !nom;
           el.sumCliente.textContent = nom;
 
-          // Total
           const totalFormateado = formatearPesos(totales.totalPrecio);
           el.totalAmount.textContent = totalFormateado;
-          el.totalFootnote.textContent = state.envio
+          el.totalFootnote.textContent = envioActivo
             ? "No incluye el envío (se paga en destino)."
             : "";
 
-          // Barra compacta en celular
           el.mobileBarCount.textContent =
             totales.totalUnidades === 0
               ? "0 empanadas"
@@ -3113,23 +3295,22 @@
         }
 
         /* =====================================================================
-         * MENSAJE DE WHATSAPP Y GUARDADO EN GOOGLE SHEETS
+         * MENSAJE DE WHATSAPP Y GUARDADO
          * ===================================================================== */
         function construirMensajeWhatsApp(numeroPedido) {
           const totales = calcularTotales();
+          const envioActivo = liveConfig.envioHabilitado && state.envio;
           const lineas = [];
           lineas.push(`*PEDIDO - ${CONFIG.NOMBRE_NEGOCIO}*`);
-          if (numeroPedido) {
-            lineas.push(`N.º de pedido: ${numeroPedido}`);
-          }
+          if (numeroPedido) lineas.push(`N.º de pedido: ${numeroPedido}`);
           lineas.push(`Cliente: ${state.cliente.trim()}`);
           lineas.push("");
           lineas.push("*Detalle:*");
 
           SABORES.forEach((sabor) => {
-            const u = unidadesPorSabor(sabor.id);
+            const u = totales.porSabor[sabor.id];
             if (u > 0) {
-              lineas.push(`• ${sabor.nombre}: ${u} u (${formatearUnidadesYDocenas(u)}) — ${formatearPesos(u * CONFIG.PRECIO_UNIDAD)}`);
+              lineas.push(`• ${sabor.nombre}: ${u} u (${formatearUnidadesYDocenas(u)}) — ${formatearPesos(u * liveConfig.precioUnidad)}`);
             }
           });
 
@@ -3140,12 +3321,19 @@
           lineas.push(`Fecha: ${formatearFechaCompleta(state.fechaEntrega)}`);
           lineas.push(`Horario: ${obtenerTextoHorario()}`);
 
-          if (state.envio) {
+          if (envioActivo) {
             lineas.push("Modalidad: Envío a domicilio");
             lineas.push(`Dirección: ${state.direccion.trim()}`);
             lineas.push("(El envío se paga en destino)");
           } else {
             lineas.push("Modalidad: Retiro");
+          }
+
+          lineas.push("");
+          lineas.push(`Forma de pago: ${state.formaPago}`);
+          if (state.formaPago === "Transferencia") {
+            lineas.push(`Alias: ${liveConfig.aliasTransferencia}`);
+            lineas.push(`Titular: ${liveConfig.titularTransferencia}`);
           }
 
           const obs = state.observaciones.trim();
@@ -3156,7 +3344,7 @@
 
           lineas.push("");
           lineas.push(`*TOTAL: ${formatearPesos(totales.totalPrecio)}*`);
-          if (state.envio) {
+          if (envioActivo) {
             lineas.push("_(El envío no está incluido en el total)_");
           }
 
@@ -3165,15 +3353,12 @@
 
         async function guardarEnGoogleSheets(payload) {
           const url = (CONFIG.APPS_SCRIPT_URL || "").trim();
-          if (!url) {
-            return { intentado: false, ok: false, numeroPedido: "" };
-          }
+          if (!url) return { intentado: false, ok: false, numeroPedido: "" };
 
           const controller = new AbortController();
           const timer = setTimeout(() => controller.abort(), CONFIG.REQUEST_TIMEOUT_MS);
 
           try {
-            // Content-Type text/plain evita el preflight CORS en Google Apps Script Web Apps
             const res = await fetch(url, {
               method: "POST",
               headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -3181,7 +3366,6 @@
               signal: controller.signal,
             });
             clearTimeout(timer);
-
             const text = await res.text();
             let data = null;
             try {
@@ -3197,26 +3381,16 @@
                 numeroPedido: data.numeroPedido || payload.numeroPedidoReferencia,
               };
             }
-
-            return {
-              intentado: true,
-              ok: false,
-              numeroPedido: payload.numeroPedidoReferencia,
-            };
+            return { intentado: true, ok: false, numeroPedido: payload.numeroPedidoReferencia };
           } catch {
             clearTimeout(timer);
-            return {
-              intentado: true,
-              ok: false,
-              numeroPedido: payload.numeroPedidoReferencia,
-            };
+            return { intentado: true, ok: false, numeroPedido: payload.numeroPedidoReferencia };
           }
         }
 
         async function enviarPedido() {
           if (state.enviando) return;
 
-          // Limpiar errores previos
           Object.keys(el.errors).forEach((k) => limpiarError(k));
           el.validationBox.classList.remove("is-visible");
           el.validationList.textContent = "";
@@ -3231,14 +3405,9 @@
               el.validationList.appendChild(li);
             });
             el.validationBox.classList.add("is-visible");
-
             const primero = errores[0];
-            if (primero.scrollEl) {
-              primero.scrollEl.scrollIntoView({ behavior: "smooth", block: "center" });
-            }
-            if (primero.inputEl) {
-              setTimeout(() => primero.inputEl.focus({ preventScroll: true }), 260);
-            }
+            if (primero.scrollEl) primero.scrollEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (primero.inputEl) setTimeout(() => primero.inputEl.focus({ preventScroll: true }), 260);
             return;
           }
 
@@ -3253,6 +3422,7 @@
 
           const totales = calcularTotales();
           const numeroLocal = generarCodigoLocal();
+          const envioActivo = liveConfig.envioHabilitado && state.envio;
 
           const payload = {
             action: "crearPedido",
@@ -3261,12 +3431,16 @@
             fechaEntrega: state.fechaEntrega,
             horario: state.otroHorario ? state.otroHorarioTexto.trim() : state.horarioHabitual,
             otroHorario: state.otroHorario,
-            pollo: totales.pollo,
-            carne: totales.carne,
-            queso: totales.queso,
+            pollo: totales.porSabor.pollo,
+            carne: totales.porSabor.carne,
+            queso: totales.porSabor.queso,
+            mondongo: totales.porSabor.mondongo,
+            matambre: totales.porSabor.matambre,
+            osobuco: totales.porSabor.osobuco,
             aji: state.aji,
-            envio: state.envio,
-            direccion: state.envio ? state.direccion.trim() : "",
+            envio: envioActivo,
+            direccion: envioActivo ? state.direccion.trim() : "",
+            formaPago: state.formaPago,
             observaciones: state.observaciones.trim(),
           };
 
@@ -3279,7 +3453,6 @@
           el.modalPreview.textContent = mensajeWA;
           el.waSendLink.href = waURL;
 
-          // Estado discreto del guardado solo cuando Apps Script está configurado
           el.modalSheetStatus.className = "modal-sheet-status";
           if (resultadoSheet.intentado && resultadoSheet.ok) {
             el.modalSheetStatus.textContent = `Pedido ${numeroFinal} registrado correctamente.`;
@@ -3314,21 +3487,21 @@
         }
 
         function reiniciarPedido() {
-          state.cantidades.pollo = { unidades: 0, docenas: 0 };
-          state.cantidades.carne = { unidades: 0, docenas: 0 };
-          state.cantidades.queso = { unidades: 0, docenas: 0 };
+          SABORES.forEach((s) => {
+            state.cantidades[s.id] = { unidades: 0, docenas: 0 };
+          });
           state.aji = "sin ají";
-          state.fechaEntrega = "";
           state.horarioHabitual = "";
           state.otroHorario = false;
           state.otroHorarioTexto = "";
           state.envio = false;
           state.direccion = "";
+          state.formaPago = "Efectivo";
           state.cliente = "";
           state.observaciones = "";
 
           document.getElementById("ajiSin").checked = true;
-          el.fechaEntrega.value = "";
+          document.getElementById("pagoEfectivo").checked = true;
           el.otroHorarioToggle.checked = false;
           el.otroHorarioTexto.value = "";
           el.envioToggle.checked = false;
@@ -3344,7 +3517,7 @@
         }
 
         /* =====================================================================
-         * VISIBILIDAD BARRA INFERIOR MÓVIL
+         * BARRA INFERIOR MÓVIL
          * ===================================================================== */
         let resumenVisible = false;
 
@@ -3356,8 +3529,20 @@
           el.mobileBar.classList.toggle("is-hidden", ocultar);
         }
 
+        function observarResumen() {
+          if (!("IntersectionObserver" in window)) return;
+          const observer = new IntersectionObserver(
+            (entries) => {
+              resumenVisible = entries.some((entry) => entry.isIntersecting);
+              actualizarVisibilidadBarraMovil();
+            },
+            { threshold: 0.15 }
+          );
+          observer.observe(el.resumenSection);
+        }
+
         /* =====================================================================
-         * PANEL DE DUEÑO (VER Y CAMBIAR ESTADO DE PEDIDOS)
+         * PANEL DE DUEÑO (PEDIDOS + CONFIGURACIÓN)
          * ===================================================================== */
         function abrirPanelDueno() {
           ownerState.abierto = true;
@@ -3372,9 +3557,8 @@
           if (ownerState.autenticado) {
             el.ownerLoginBox.hidden = true;
             el.ownerDashboard.hidden = false;
-            el.ownerRefreshBtn.hidden = false;
             el.ownerLogoutBtn.hidden = false;
-            renderOwnerDashboard();
+            cambiarSeccionDueno(ownerState.seccion);
           } else {
             el.ownerLoginBox.hidden = false;
             el.ownerDashboard.hidden = true;
@@ -3395,6 +3579,7 @@
           el.noticeStrip.hidden = false;
           el.headerCta.hidden = false;
           actualizarVisibilidadBarraMovil();
+          actualizarUI();
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
@@ -3411,6 +3596,40 @@
           mostrarFeedbackDueno("", "");
         }
 
+        function cambiarSeccionDueno(seccion) {
+          ownerState.seccion = seccion;
+          const enPedidos = seccion === "pedidos";
+          el.ownerSectionPedidosBtn.classList.toggle("is-active", enPedidos);
+          el.ownerSectionPedidosBtn.setAttribute("aria-selected", enPedidos ? "true" : "false");
+          el.ownerSectionConfigBtn.classList.toggle("is-active", !enPedidos);
+          el.ownerSectionConfigBtn.setAttribute("aria-selected", !enPedidos ? "true" : "false");
+          el.ownerOrdersPane.hidden = !enPedidos;
+          el.ownerConfigPane.hidden = enPedidos;
+          el.ownerRefreshBtn.hidden = !enPedidos || !ownerState.autenticado;
+          mostrarFeedbackDueno("", "");
+
+          if (enPedidos) {
+            renderOwnerDashboard();
+          } else {
+            poblarFormularioConfigDueno();
+            if (!ownerState.configDisponible) {
+              mostrarFeedbackDueno(
+                "error",
+                "Tu planilla todavía tiene la versión anterior de Code.gs. Actualizá Code.gs en Apps Script (ejecutá inicializarPlanilla y publicá una Nueva versión) para poder guardar cambios."
+              );
+            }
+          }
+        }
+
+        function poblarFormularioConfigDueno() {
+          el.cfgPrecioUnidad.value = String(liveConfig.precioUnidad);
+          el.cfgPrecioDocena.value = String(liveConfig.precioDocena);
+          el.cfgEnvioHabilitado.checked = Boolean(liveConfig.envioHabilitado);
+          el.cfgAlias.value = liveConfig.aliasTransferencia;
+          el.cfgTitular.value = liveConfig.titularTransferencia;
+          renderConfigFlavorsForm();
+        }
+
         function mostrarFeedbackDueno(tipo, mensaje) {
           el.ownerFeedback.className = "owner-feedback";
           el.ownerFeedback.textContent = mensaje || "";
@@ -3423,12 +3642,11 @@
           if (!url) {
             return {
               ok: false,
-              error: "Primero configurá CONFIG.APPS_SCRIPT_URL en index.html con la URL de tu Google Apps Script.",
+              error: "Primero configurá CONFIG.APPS_SCRIPT_URL en index.html.",
             };
           }
-
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 10000);
+          const timer = setTimeout(() => controller.abort(), 12000);
           try {
             const res = await fetch(url, {
               method: "POST",
@@ -3471,7 +3689,7 @@
           el.ownerLoginBtn.disabled = false;
           el.ownerLoginBtn.textContent = "Ingresar al panel";
           el.ownerRefreshBtn.disabled = false;
-          el.ownerRefreshBtn.textContent = "Actualizar";
+          el.ownerRefreshBtn.textContent = "Actualizar pedidos";
 
           if (!res || !res.ok) {
             const errMsg = (res && res.error) || "No se pudieron cargar los pedidos.";
@@ -3487,16 +3705,87 @@
 
           ownerState.autenticado = true;
           ownerState.pedidos = Array.isArray(res.pedidos) ? res.pedidos : [];
+          ownerState.configDisponible = Boolean(res.config);
+          if (res.config) aplicarConfig(res.config);
+
           el.ownerLoginBox.hidden = true;
           el.ownerDashboard.hidden = false;
-          el.ownerRefreshBtn.hidden = false;
           el.ownerLogoutBtn.hidden = false;
           el.ownerPasswordInput.value = "";
-          if (!esLogin) {
+
+          poblarFiltroFechasDueno();
+          cambiarSeccionDueno(ownerState.seccion);
+          if (!esLogin && ownerState.seccion === "pedidos") {
             mostrarFeedbackDueno("ok", "Pedidos actualizados.");
           }
-          poblarFiltroFechasDueno();
-          renderOwnerDashboard();
+        }
+
+        async function guardarConfiguracionDueno(e) {
+          e.preventDefault();
+          if (ownerState.guardandoConfig) return;
+
+          const pUni = Number(el.cfgPrecioUnidad.value);
+          const pDoc = Number(el.cfgPrecioDocena.value);
+          const alias = el.cfgAlias.value.trim();
+          const titular = el.cfgTitular.value.trim();
+
+          if (!Number.isInteger(pUni) || pUni <= 0 || !Number.isInteger(pDoc) || pDoc <= 0) {
+            mostrarFeedbackDueno("error", "Ingresá precios enteros mayores a 0.");
+            return;
+          }
+          if (!alias || !titular) {
+            mostrarFeedbackDueno("error", "Completá el alias de cobro y el nombre del titular.");
+            return;
+          }
+
+          const saboresActivos = {};
+          SABORES.forEach((s) => {
+            const inp = document.getElementById(`cfg-sabor-${s.id}`);
+            saboresActivos[s.id] = inp ? inp.checked : Boolean(liveConfig.saboresActivos[s.id]);
+          });
+
+          const configPayload = {
+            precioUnidad: pUni,
+            precioDocena: pDoc,
+            envioHabilitado: el.cfgEnvioHabilitado.checked,
+            aliasTransferencia: alias,
+            titularTransferencia: titular,
+            saboresActivos,
+          };
+
+          ownerState.guardandoConfig = true;
+          el.saveConfigBtn.disabled = true;
+          el.saveConfigBtn.textContent = "Guardando...";
+          mostrarFeedbackDueno("", "");
+
+          const res = await apiDueno({
+            action: "guardarConfiguracion",
+            clave: ownerState.clave,
+            config: configPayload,
+          });
+
+          ownerState.guardandoConfig = false;
+          el.saveConfigBtn.disabled = false;
+          el.saveConfigBtn.textContent = "Guardar configuración";
+
+          if (!res || !res.ok) {
+            const msg = (res && res.error) || "No se pudo guardar la configuración.";
+            if (/acción no permitida/i.test(msg)) {
+              ownerState.configDisponible = false;
+              mostrarFeedbackDueno(
+                "error",
+                "Tu planilla todavía tiene la versión anterior de Code.gs. Pegá el nuevo Code.gs en Apps Script, ejecutá inicializarPlanilla y tocá Implementar → Editar → Nueva versión."
+              );
+            } else {
+              mostrarFeedbackDueno("error", msg);
+            }
+            return;
+          }
+
+          ownerState.configDisponible = true;
+          aplicarConfig(res.config || configPayload);
+          poblarFormularioConfigDueno();
+          mostrarFeedbackDueno("ok", "Configuración guardada y aplicada en la página.");
         }
 
         function poblarFiltroFechasDueno() {
@@ -3571,8 +3860,6 @@
 
         function renderOwnerDashboard() {
           const pedidos = ownerState.pedidos;
-
-          // Contadores por estado (respetan filtro de fecha si hay uno activo)
           const baseFecha = ownerState.filtroFecha
             ? pedidos.filter((p) => p.fechaEntrega === ownerState.filtroFecha)
             : pedidos;
@@ -3594,14 +3881,12 @@
           el.kpiEnCamino.textContent = String(cntCamino);
           el.kpiEntregados.textContent = String(cntEntreg);
 
-          // Tabs activos
           el.ownerTabs.querySelectorAll(".owner-tab").forEach((tab) => {
             const activo = tab.dataset.filter === ownerState.filtroEstado;
             tab.classList.toggle("is-active", activo);
             tab.setAttribute("aria-selected", activo ? "true" : "false");
           });
 
-          // Filtrar lista
           const query = ownerState.busqueda.trim().toLowerCase();
           const filtrados = baseFecha.filter((p) => {
             if (ownerState.filtroEstado !== "Todos" && p.estado !== ownerState.filtroEstado) {
@@ -3632,7 +3917,6 @@
             card.className = "order-card";
             const ocupado = ownerState.actualizandoId === pedido.numeroPedido;
 
-            // Encabezado
             const head = document.createElement("div");
             head.className = "order-card-head";
 
@@ -3659,7 +3943,6 @@
             right.append(totalEl, statusEl);
             head.append(left, right);
 
-            // Detalles del pedido (construidos solo con textContent)
             const details = document.createElement("div");
             details.className = "order-card-details";
 
@@ -3667,19 +3950,23 @@
             if (pedido.pollo > 0) saboresPartes.push(`Pollo ${pedido.pollo}`);
             if (pedido.carne > 0) saboresPartes.push(`Carne ${pedido.carne}`);
             if (pedido.queso > 0) saboresPartes.push(`Queso ${pedido.queso}`);
+            if (pedido.mondongo > 0) saboresPartes.push(`Mondongo ${pedido.mondongo}`);
+            if (pedido.matambre > 0) saboresPartes.push(`Matambre ${pedido.matambre}`);
+            if (pedido.osobuco > 0) saboresPartes.push(`Osobuco ${pedido.osobuco}`);
             saboresPartes.push(pedido.aji);
 
             const lineSabores = document.createElement("div");
             lineSabores.textContent = saboresPartes.join(" · ");
             details.appendChild(lineSabores);
 
-            const lineEntrega = document.createElement("div");
-            lineEntrega.className = "muted";
-            lineEntrega.textContent =
+            const lineEntregaPago = document.createElement("div");
+            lineEntregaPago.className = "muted";
+            const entregaTxt =
               pedido.envio === "Sí"
-                ? `Envío: ${pedido.direccion || "Sin dirección"} · Se paga en destino`
+                ? `Envío: ${pedido.direccion || "Sin dirección"}`
                 : "Retiro en el local";
-            details.appendChild(lineEntrega);
+            lineEntregaPago.textContent = `${entregaTxt} · Pago: ${pedido.formaPago || "Efectivo"}`;
+            details.appendChild(lineEntregaPago);
 
             if (pedido.observaciones) {
               const lineObs = document.createElement("div");
@@ -3688,23 +3975,18 @@
               details.appendChild(lineObs);
             }
 
-            // Botones principales de estado: Confirmado, En camino, Entregado
             const actions = document.createElement("div");
             actions.className = "order-status-actions";
 
-            const estadosPrincipales = [
+            [
               { valor: "Confirmado", claseActiva: "is-active-confirmado" },
               { valor: "En camino", claseActiva: "is-active-en-camino" },
               { valor: "Entregado", claseActiva: "is-active-entregado" },
-            ];
-
-            estadosPrincipales.forEach((opt) => {
+            ].forEach((opt) => {
               const btn = document.createElement("button");
               btn.type = "button";
               btn.className = "status-action-btn";
-              if (pedido.estado === opt.valor) {
-                btn.classList.add(opt.claseActiva);
-              }
+              if (pedido.estado === opt.valor) btn.classList.add(opt.claseActiva);
               btn.disabled = ocupado || pedido.estado === opt.valor;
               btn.textContent = opt.valor;
               btn.addEventListener("click", () => {
@@ -3713,7 +3995,6 @@
               actions.appendChild(btn);
             });
 
-            // Acciones secundarias (Pagado, Pendiente, Cancelar con confirmación inline)
             const footer = document.createElement("div");
             footer.className = "order-card-footer";
 
@@ -3783,26 +4064,14 @@
           });
         }
 
-        function observarResumen() {
-          if (!("IntersectionObserver" in window)) return;
-          const observer = new IntersectionObserver(
-            (entries) => {
-              resumenVisible = entries.some((entry) => entry.isIntersecting);
-              actualizarVisibilidadBarraMovil();
-            },
-            { threshold: 0.15 }
-          );
-          observer.observe(el.resumenSection);
-        }
-
         /* =====================================================================
          * EVENTOS
          * ===================================================================== */
         function conectarEventos() {
           el.clearItemsBtn.addEventListener("click", () => {
-            state.cantidades.pollo = { unidades: 0, docenas: 0 };
-            state.cantidades.carne = { unidades: 0, docenas: 0 };
-            state.cantidades.queso = { unidades: 0, docenas: 0 };
+            SABORES.forEach((s) => {
+              state.cantidades[s.id] = { unidades: 0, docenas: 0 };
+            });
             limpiarError("productos");
             actualizarUI();
           });
@@ -3816,34 +4085,28 @@
             });
           });
 
-          el.fechaEntrega.addEventListener("change", (e) => {
-            const iso = e.target.value;
-            if (!iso) {
-              state.fechaEntrega = "";
-              limpiarError("fecha");
-              actualizarUI();
-              return;
-            }
-            const check = validarFechaISO(iso);
-            if (!check.valida) {
-              state.fechaEntrega = "";
-              el.fechaEntrega.value = "";
-              mostrarError("fecha", check.motivo);
-              el.fechaEntrega.classList.add("is-invalid");
-            } else {
-              state.fechaEntrega = iso;
-              limpiarError("fecha");
-            }
-            actualizarUI();
+          document.querySelectorAll('input[name="formaPago"]').forEach((radio) => {
+            radio.addEventListener("change", (e) => {
+              if (e.target.checked) {
+                state.formaPago = e.target.value;
+                actualizarUI();
+              }
+            });
+          });
+
+          el.copyAliasBtn.addEventListener("click", async () => {
+            const ok = await copiarTexto(liveConfig.aliasTransferencia);
+            el.copyAliasBtn.textContent = ok ? "¡Alias copiado!" : "No se pudo copiar";
+            setTimeout(() => {
+              el.copyAliasBtn.textContent = "Copiar alias";
+            }, 1800);
           });
 
           el.otroHorarioToggle.addEventListener("change", (e) => {
             state.otroHorario = e.target.checked;
             limpiarError("horario");
             actualizarUI();
-            if (state.otroHorario) {
-              setTimeout(() => el.otroHorarioTexto.focus(), 60);
-            }
+            if (state.otroHorario) setTimeout(() => el.otroHorarioTexto.focus(), 60);
           });
 
           el.otroHorarioTexto.addEventListener("input", (e) => {
@@ -3853,12 +4116,15 @@
           });
 
           el.envioToggle.addEventListener("change", (e) => {
+            if (!liveConfig.envioHabilitado) {
+              e.target.checked = false;
+              state.envio = false;
+              return;
+            }
             state.envio = e.target.checked;
             limpiarError("direccion");
             actualizarUI();
-            if (state.envio) {
-              setTimeout(() => el.direccion.focus(), 60);
-            }
+            if (state.envio) setTimeout(() => el.direccion.focus(), 60);
           });
 
           el.direccion.addEventListener("input", (e) => {
@@ -3904,30 +4170,14 @@
 
           el.copyMsgBtn.addEventListener("click", async () => {
             if (!state.ultimoMensajeWA) return;
-            try {
-              await navigator.clipboard.writeText(state.ultimoMensajeWA);
-              el.copyMsgBtn.textContent = "¡Copiado!";
-            } catch {
-              const tmp = document.createElement("textarea");
-              tmp.value = state.ultimoMensajeWA;
-              tmp.style.position = "fixed";
-              tmp.style.opacity = "0";
-              document.body.appendChild(tmp);
-              tmp.select();
-              try {
-                document.execCommand("copy");
-                el.copyMsgBtn.textContent = "¡Copiado!";
-              } catch {
-                el.copyMsgBtn.textContent = "No se pudo copiar";
-              }
-              tmp.remove();
-            }
+            const ok = await copiarTexto(state.ultimoMensajeWA);
+            el.copyMsgBtn.textContent = ok ? "¡Copiado!" : "No se pudo copiar";
             setTimeout(() => {
               el.copyMsgBtn.textContent = "Copiar mensaje";
             }, 1800);
           });
 
-          // Eventos del panel de dueño
+          // Panel dueño
           el.navOwnerLink.addEventListener("click", (e) => {
             e.preventDefault();
             abrirPanelDueno();
@@ -3936,6 +4186,10 @@
           el.ownerBackBtn.addEventListener("click", cerrarPanelDueno);
           el.ownerLogoutBtn.addEventListener("click", cerrarSesionDueno);
           el.ownerRefreshBtn.addEventListener("click", () => cargarPedidosDueno(false));
+
+          el.ownerSectionPedidosBtn.addEventListener("click", () => cambiarSeccionDueno("pedidos"));
+          el.ownerSectionConfigBtn.addEventListener("click", () => cambiarSeccionDueno("config"));
+          el.ownerConfigForm.addEventListener("submit", guardarConfiguracionDueno);
 
           el.ownerLoginForm.addEventListener("submit", (e) => {
             e.preventDefault();
@@ -3972,11 +4226,11 @@
          * INICIO
          * ===================================================================== */
         renderFlavors();
-        renderQuickDates();
         renderTimeSlots();
         conectarEventos();
         observarResumen();
         actualizarUI();
+        cargarConfigPublica();
       })();
     </script>
   </body>
