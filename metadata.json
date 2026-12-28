@@ -1,0 +1,6 @@
+{
+  "name": "NORA EMPANADAS",
+  "description": "Página web para tomar pedidos de empanadas caseras al horno de pollo, carne y queso para fines de semana y feriados, con envío por WhatsApp y registro en Google Sheets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
