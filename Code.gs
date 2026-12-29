@@ -71,6 +71,7 @@ function inicializarPlanilla() {
     'Matambre (u)',     // Q (17)
     'Osobuco (u)',      // R (18)
     'Forma de pago',    // S (19)
+    'Teléfono',         // T (20)
   ];
 
   pedidos.getRange(1, 1, 1, encabezados.length).setValues([encabezados]);
@@ -111,8 +112,9 @@ function inicializarPlanilla() {
   pedidos.getRange(2, 6, maxFilas - 1, 3).setNumberFormat('0');
   pedidos.getRange(2, 12, maxFilas - 1, 1).setNumberFormat('$#,##0');
   pedidos.getRange(2, 16, maxFilas - 1, 3).setNumberFormat('0');
+  pedidos.getRange(2, 20, maxFilas - 1, 1).setNumberFormat('@');
 
-  const anchos = [145, 135, 180, 125, 185, 85, 85, 85, 90, 70, 220, 110, 120, 85, 240, 100, 100, 95, 125];
+  const anchos = [145, 135, 180, 125, 185, 85, 85, 85, 90, 70, 220, 110, 120, 85, 240, 100, 100, 95, 125, 150];
   anchos.forEach((ancho, i) => pedidos.setColumnWidth(i + 1, ancho));
 
   const rangoEstado = pedidos.getRange(2, 13, maxFilas - 1, 1);
@@ -509,6 +511,7 @@ function manejarCrearPedido(data) {
     }
 
     const observaciones = limpiarTexto(data.observaciones || '', 400);
+    const telefono = limpiarTelefono(data.telefono);
 
     // Recálculo estricto del total en el servidor usando los precios de Configuracion
     const docenas = Math.floor(totalUnidades / 12);
@@ -545,6 +548,7 @@ function manejarCrearPedido(data) {
       cantidades.matambre,             // Q
       cantidades.osobuco,              // R
       formaPagoRaw,                    // S
+      sanitizarCelda(telefono),        // T
     ];
 
     pedidos.appendRow(fila);
@@ -569,6 +573,7 @@ function manejarCrearPedido(data) {
     pedidos.getRange(ultimaFila, 13).setDataValidation(reglaEstado);
     pedidos.getRange(ultimaFila, 14).setDataValidation(reglaPagado);
     pedidos.getRange(ultimaFila, 19).setDataValidation(reglaPago);
+    pedidos.getRange(ultimaFila, 20).setNumberFormat('@');
 
     return responderJSON({
       ok: true,
@@ -596,7 +601,7 @@ function manejarListarPedidos(data) {
   }
 
   const ultimaFila = pedidos.getLastRow();
-  const valores = pedidos.getRange(2, 1, ultimaFila - 1, 19).getValues();
+  const valores = pedidos.getRange(2, 1, ultimaFila - 1, 20).getValues();
   const lista = [];
 
   for (let i = 0; i < valores.length; i++) {
@@ -624,6 +629,7 @@ function manejarListarPedidos(data) {
       matambre: Number(fila[16] || 0),
       osobuco: Number(fila[17] || 0),
       formaPago: String(fila[18] || 'Efectivo'),
+      telefono: String(fila[19] || '').trim(),
     });
   }
 
@@ -858,6 +864,10 @@ function enteroPositivo(valor, maxVal) {
 
 function limpiarTexto(valor, maxLen) {
   return String(valor || '').replace(/\r?\n/g, ' ').trim().slice(0, maxLen);
+}
+
+function limpiarTelefono(valor) {
+  return String(valor || '').replace(/[^\d+\-\s()]/g, '').replace(/\s+/g, ' ').trim().slice(0, 30);
 }
 
 // Previene inyección de fórmulas en Google Sheets si un texto empieza con =, +, -, @
