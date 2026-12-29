@@ -2544,19 +2544,19 @@
           {
             id: "pollo",
             nombre: "Pollo",
-            descripcion: "Al horno · Pollo desmenuzado, cebolla y morrón",
+            descripcion: "Al horno · Pollo, cebolla, papa, huevo, morrón y verdeo",
             imagen: "./src/assets/images/empanada_pollo_1798468347192.jpg",
           },
           {
             id: "carne",
             nombre: "Carne",
-            descripcion: "Al horno · Carne condimentada, huevo y verdeo",
+            descripcion: "Al horno · Carne molida, cebolla, papa, morrón, huevo y verdeo",
             imagen: "./src/assets/images/empanada_carne_1798468345557.jpg",
           },
           {
             id: "queso",
             nombre: "Queso",
-            descripcion: "Al horno · Muzzarella fundida con toque de orégano",
+            descripcion: "Al horno · Queso tybo, muzzarella, cebolla, morrón, papa, huevo y verdeo",
             imagen: "./src/assets/images/empanada_queso_1798468349379.jpg",
           },
           {
@@ -3687,6 +3687,8 @@
           actualizarVisibilidadBarraMovil();
 
           if (ownerState.autenticado) {
+            ownerState.filtroFecha = fechaLocalISO();
+            poblarFiltroFechasDueno();
             el.ownerLoginBox.hidden = true;
             el.ownerDashboard.hidden = false;
             el.ownerLogoutBtn.hidden = false;
@@ -3845,6 +3847,9 @@
           el.ownerLogoutBtn.hidden = false;
           el.ownerPasswordInput.value = "";
 
+          if (esLogin) {
+            ownerState.filtroFecha = fechaLocalISO();
+          }
           poblarFiltroFechasDueno();
           cambiarSeccionDueno(ownerState.seccion);
           if (!esLogin && ownerState.seccion === "pedidos") {
@@ -3921,9 +3926,10 @@
         }
 
         function poblarFiltroFechasDueno() {
-          const fechas = Array.from(
-            new Set(ownerState.pedidos.map((p) => p.fechaEntrega).filter(Boolean))
-          ).sort();
+          const hoy = fechaLocalISO();
+          const setFechas = new Set(ownerState.pedidos.map((p) => p.fechaEntrega).filter(Boolean));
+          setFechas.add(hoy);
+          const fechas = Array.from(setFechas).sort().reverse();
           const previa = ownerState.filtroFecha;
           el.ownerDateFilter.textContent = "";
 
@@ -3935,15 +3941,16 @@
           fechas.forEach((f) => {
             const opt = document.createElement("option");
             opt.value = f;
-            opt.textContent = formatearFechaCorta(f) || f;
+            const etiqueta = formatearFechaCorta(f) || f;
+            opt.textContent = f === hoy ? `Hoy (${etiqueta})` : etiqueta;
             el.ownerDateFilter.appendChild(opt);
           });
 
-          if (fechas.includes(previa)) {
+          if (previa === "" || fechas.includes(previa)) {
             el.ownerDateFilter.value = previa;
           } else {
-            ownerState.filtroFecha = "";
-            el.ownerDateFilter.value = "";
+            ownerState.filtroFecha = hoy;
+            el.ownerDateFilter.value = hoy;
           }
         }
 
